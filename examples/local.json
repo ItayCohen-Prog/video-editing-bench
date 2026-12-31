@@ -1,0 +1,6 @@
+{
+  "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+  "model": "local-editor",
+  "turns": 8,
+  "usd_per_million": {"prompt_tokens": 0, "completion_tokens": 0}
+}
