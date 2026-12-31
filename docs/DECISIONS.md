@@ -192,3 +192,17 @@ different playable exports on the same case. Freeze a separate stimulus
 panel with competing defects. Separate fixed comparisons from cases selected
 for disagreement. Publish a hash inventory before unblinding. Avoid claiming
 inter-rater reliability from a single participant. Use only consented votes.
+
+## 12. Keep installation probes out of the leaderboard
+
+The [fresh-install receipt](../results/validation/sonnet.json) records a
+second live run of the two public profile briefs on revision
+[e177bc7](https://github.com/ItayCohen-Prog/video-editing-bench/commit/e177bc7671e640bc1c121e7e96e4dfd7710c9c22).
+It used the README's Python 3.12 installation, a separate virtual environment
+and a signed-in Claude Code subscription. Sonnet 5.5 made eight completed
+calls, passed both briefs and reproduced both grades on replay. Both
+exports match the two reference sample MP4/SRT pairs byte for byte. The CLI
+reported USD 0.2000446 equivalent, independent of the tournament and the
+USD 0.0001324 login probe. No metered API key or cloud GPU was used. This
+is a functionality check on the PR branch. Replacing either one-shot trial
+with the validation result would give the policy an extra attempt.

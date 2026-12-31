@@ -68,3 +68,17 @@ def test_leaderboard_recomputes_from_evidence():
                     if track == "clean" and name.startswith("profile"):
                         for artifact, expected in row["artifacts"].items():
                             assert digest(root / "samples" / name / artifact) == expected
+
+
+def test_installation_receipt_is_a_separate_two_brief_run():
+    root = Path("results")
+    record = read(root / "validation/sonnet.json")
+    assert record["cases"] == ["profile-a", "profile-b"]
+    assert record["suite"] != read(root / "clean/sonnet/run.json")["suite"]
+    calls = []
+    for name, trial in record["trials"].items():
+        assert trial["artifacts"] == artifacts(root / "samples" / name)
+        assert trial["resolved"] and trial["usage"]["complete"]
+        calls.extend(trial["usage"]["calls"])
+    assert len(calls) == 8
+    assert round(sum(call["list_usd"] for call in calls), 7) == 0.2000446
