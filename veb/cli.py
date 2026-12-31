@@ -1,0 +1,66 @@
+"""Video Editing Bench command line."""
+
+import argparse
+import json
+from pathlib import Path
+
+from .common import read
+from .grade import grade
+from .report import board, replay, run, summary
+from .suite import build, verify
+
+
+def main():
+    p = argparse.ArgumentParser(prog="veb", description=__doc__)
+    subs = p.add_subparsers(dest="cmd", required=True)
+    for cmd in ("build", "run", "grade", "replay", "board", "brief"):
+        sub = subs.add_parser(cmd)
+        if cmd == "board":
+            sub.add_argument("reports", type=Path, nargs="+")
+            continue
+        sub.add_argument("suite", type=Path)
+        if cmd == "build":
+            sub.add_argument("--seed", type=int, default=17)
+            sub.add_argument("--spec", type=Path)
+            sub.add_argument("--only")
+        if cmd in {"grade", "brief"}:
+            sub.add_argument("case")
+        if cmd in {"run", "grade", "replay"}:
+            sub.add_argument("directory", type=Path)
+        if cmd == "run":
+            group = sub.add_mutually_exclusive_group(required=True)
+            group.add_argument("--editor", choices=["assembly", "greedy", "matching", "oracle"])
+            group.add_argument("--agent", type=Path, help="Directory with run.sh")
+            group.add_argument("--driver", type=Path, help="Host chat client JSON")
+            sub.add_argument("--seconds", type=int, default=90)
+            sub.add_argument("--only")
+    args = p.parse_args()
+    if args.cmd == "build":
+        suite = build(args.suite, args.seed, args.spec, args.only)
+        print(suite["id"], *suite["cases"])
+    elif args.cmd == "run":
+        config = read(args.driver) if args.driver else None
+        name = args.editor or (
+            "agent/" + args.agent.name if args.agent else "chat/" + config["model"]
+        )
+        if args.seconds <= 0:
+            p.error("Use a positive time budget")
+        print(
+            summary(
+                run(args.suite, args.directory, name, args.seconds, args.agent, config, args.only)
+            )
+        )
+    elif args.cmd == "board":
+        print(board([read(path) for path in args.reports]))
+    elif args.cmd == "replay":
+        print("Verified trials", replay(args.suite, args.directory))
+    else:
+        case = verify(args.suite)["cases"][args.case]
+        if args.cmd == "grade":
+            print(json.dumps(grade(args.suite / case["story"], case, args.directory), indent=2))
+        else:
+            print(json.dumps(case["brief"], indent=2))
+
+
+if __name__ == "__main__":
+    main()
