@@ -37,7 +37,7 @@ def features(reference, candidate):
         # Keep native edges. Thin the sampling grid on high-resolution material.
         step = max(1, int(np.sqrt(ref.size / 120000)))
 
-        def edges(image):
+        def edges(image, step=step):
             core = image[:-4:step, :-4:step].astype(np.float32)
             dx = image[:-4:step, 1:-3:step] - core
             dy = image[1:-3:step, :-4:step] - core

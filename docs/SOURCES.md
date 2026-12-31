@@ -27,3 +27,6 @@ Attribution applies to adaptations too. No endorsement is implied.
   [espeakng-loader](https://github.com/thewh1teagle/espeakng-loader) 0.2.4.
   No cloned speaker, music or external speech API. No speech engine is
   bundled. Original project assets are MIT licensed.
+* Motion cards use the default font in Pillow ([Aileron Regular,
+  SIL Open Font License](https://github.com/python-pillow/Pillow/blob/main/src/PIL/ImageFont.py)).
+  No separate font binaries are distributed.
