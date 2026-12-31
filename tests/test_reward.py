@@ -124,3 +124,28 @@ def test_disjoint_fault_contrasts_and_matched_norm_ablation():
         models = subset["models"]
         for comparator in ("unit_sum", "unit_residual", "matched_norm", "edge_loss", "checks"):
             assert models["learned"]["agreement"] > models[comparator]["agreement"]
+
+
+def test_transfer_keeps_sources_and_faults_disjoint_from_fit():
+    from training import contrast, transfer
+
+    train = read(joint.ROOT / "development.json")
+    reserve = read(joint.ROOT / "transfer.json")
+    familiar = read(joint.ROOT / "test.json")
+    sources = {k.rsplit("-", 1)[0] for k in reserve}
+    assert len(sources) == 6 and sources.isdisjoint(k.rsplit("-", 1)[0] for k in train | familiar)
+    assert not {k for table in train.values() for k in table}.intersection(transfer.FAULTS)
+    for table in reserve.values():
+        assert len(table) == 17
+        assert set(transfer.FAULTS) == {k for k in table if k != "control" and "+" not in k}
+        assert len({tuple(v["media"]) for v in table.values()}) == 17
+        assert len(list(contrast.comparisons(table))) == 48
+    report = contrast.evaluate(reserve, reserve, read(BASE / "reward.json"))
+    report["challenge"] = contrast.sensitivity(
+        read(joint.ROOT / "challenge.json"), contrast.Neighbors(train)
+    )
+    assert report == read(joint.ROOT / "generalization.json")
+    assert report["all"]["pairs"] == 576
+    assert report["challenge"]["knn1"] == pytest.approx(0.69270833)
+    with pytest.raises(ValueError, match="overlaps"):
+        contrast.evaluate(train, train, read(BASE / "reward.json"))
