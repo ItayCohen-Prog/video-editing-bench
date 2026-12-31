@@ -3,9 +3,11 @@
 import argparse
 import hashlib
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from pathlib import Path
-from urllib.request import urlretrieve
+from shutil import copyfileobj
+from urllib.request import urlopen
 
 import duckdb
 import numpy as np
@@ -63,7 +65,8 @@ def process(root, url):
         for attempt in range(3):
             try:
                 temp = path.with_suffix(".part")
-                urlretrieve(url, temp)
+                with urlopen(url, timeout=45) as response, temp.open("wb") as handle:
+                    copyfileobj(response, handle)
                 temp.replace(path)
                 break
             except OSError:
@@ -82,8 +85,8 @@ def process(root, url):
 
 def extract(root):
     urls, pairs = candidates(root)
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        clips = dict(zip(urls, pool.map(lambda u: process(root, u), urls), strict=True))
+    with ProcessPoolExecutor(max_workers=5) as pool:
+        clips = dict(zip(urls, pool.map(partial(process, root), urls), strict=True))
     return {"revision": REV, "features": NAMES, "clips": clips, "pairs": pairs}
 
 

@@ -44,11 +44,13 @@ def residual(train, prior):
     return {"features": EDIT, "coefficients": (w / scale).round(9).tolist(), "factor": 1}
 
 
-def evaluate(test, model):
+def evaluate(test, model, challenge=False):
     rows = defaultdict(list)
     interventions = defaultdict(list)
     casewise = defaultdict(list)
     for name, fault, left, right in pairs(test):
+        if challenge and fault == "hold":
+            continue
         a, b = contributions(left, model), contributions(right, model)
         diffs = {k: a[k] - b[k] for k in a}
         d = sum(diffs.values())
@@ -80,7 +82,11 @@ def fit(panels):
         raise ValueError("Test story in training")
     model = {k: v for k, v in panels.items() if k != "adverts"}
     model["edit"] = residual(train, model)
-    return model, {"train_pairs": len(list(pairs(train))), "test": evaluate(test, model)}
+    return model, {
+        "train_pairs": len(list(pairs(train))),
+        "test": evaluate(test, model),
+        "challenge": evaluate(read(ROOT / "challenge.json"), model, True),
+    }
 
 
 if __name__ == "__main__":
