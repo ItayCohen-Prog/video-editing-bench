@@ -32,6 +32,11 @@ def main():
             group.add_argument("--editor", choices=["assembly", "greedy", "matching", "oracle"])
             group.add_argument("--agent", type=Path, help="Directory with run.sh")
             group.add_argument("--driver", type=Path, help="Host chat client JSON")
+            sub.add_argument(
+                "--no-kit",
+                action="store_true",
+                help="Withhold the FFmpeg helper from a custom editor",
+            )
             sub.add_argument("--seconds", type=int, default=90)
             sub.add_argument("--only")
     args = p.parse_args()
@@ -43,11 +48,22 @@ def main():
         name = args.editor or (
             "agent/" + args.agent.name if args.agent else "chat/" + config["model"]
         )
+        if args.no_kit and args.editor:
+            p.error("Built-in editors require the rendering kit")
         if args.seconds <= 0:
             p.error("Use a positive time budget")
         print(
             summary(
-                run(args.suite, args.directory, name, args.seconds, args.agent, config, args.only)
+                run(
+                    args.suite,
+                    args.directory,
+                    name,
+                    args.seconds,
+                    args.agent,
+                    config,
+                    args.only,
+                    not args.no_kit,
+                )
             )
         )
     elif args.cmd == "board":

@@ -36,7 +36,7 @@ def artifacts(dest):
     return {p.name: digest(p) for p in [dest / "edit.mp4", dest / "edit.srt"] if p.is_file()}
 
 
-def run(root, dest, editor, seconds, agent=None, driver=None, only=None):
+def run(root, dest, editor, seconds, agent=None, driver=None, only=None, kit=True):
     suite = verify(root)
     cases = suite["cases"] if not only else {only: suite["cases"][only]}
     env = {
@@ -62,7 +62,7 @@ def run(root, dest, editor, seconds, agent=None, driver=None, only=None):
         "limit_seconds": seconds,
         "environment": env,
         "source": source,
-        "kit": digest(BASE / "render.py"),
+        "kit": digest(BASE / "render.py") if kit else None,
         "model": digest(BASE / "model.json"),
         "cases": sorted(cases),
         "trials": {},
@@ -71,7 +71,7 @@ def run(root, dest, editor, seconds, agent=None, driver=None, only=None):
     for name, case in sorted(cases.items()):
         folder = root / case["story"]
         out = dest / name
-        trial = attempt(folder, case, out, editor, seconds, agent, driver)
+        trial = attempt(folder, case, out, editor, seconds, agent, driver, kit)
         start = time.monotonic()
         result = grade(folder, case, out) if trial["status"] == "ok" else failure(trial["status"])
         write(out / "grade.json", result)

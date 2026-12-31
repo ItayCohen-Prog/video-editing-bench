@@ -13,7 +13,7 @@ class InfrastructureError(RuntimeError):
     pass
 
 
-def execute(root, media, argv, timeout, agent=None, oracle=False):
+def execute(root, media, argv, timeout, agent=None, oracle=False, kit=True):
     bwrap = shutil.which("bwrap")
     limit = shutil.which("prlimit")
     if not bwrap or not limit:
@@ -54,9 +54,6 @@ def execute(root, media, argv, timeout, agent=None, oracle=False):
         "--ro-bind",
         str(root / "brief.json"),
         "/input/brief.json",
-        "--ro-bind",
-        str(BASE / "render.py"),
-        "/kit/render.py",
         "--bind",
         str(root / "work"),
         "/work",
@@ -68,6 +65,8 @@ def execute(root, media, argv, timeout, agent=None, oracle=False):
     for path in ["/bin", "/lib", "/lib64"]:
         if Path(path).exists():
             args += ["--ro-bind", path, path]
+    if kit:
+        args += ["--ro-bind", str(BASE / "render.py"), "/kit/render.py"]
     if agent:
         args += ["--ro-bind", str(agent.resolve()), "/agent"]
     if oracle:
@@ -108,7 +107,7 @@ def collect(work, dest):
         shutil.copyfile(path, dest / name)
 
 
-def attempt(media, case, dest, editor, seconds, agent=None, driver=None):
+def attempt(media, case, dest, editor, seconds, agent=None, driver=None, kit=True):
     dest.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory(prefix="veb-") as tmp:
         root = Path(tmp)
@@ -121,9 +120,11 @@ def attempt(media, case, dest, editor, seconds, agent=None, driver=None):
             if driver:
                 from .driver import converse
 
-                code, output, cost, usage = converse(driver, root, media, start + seconds)
+                code, output, cost, usage = converse(driver, root, media, start + seconds, kit)
             elif agent:
-                code, output = execute(root, media, ["/bin/sh", "/agent/run.sh"], seconds, agent)
+                code, output = execute(
+                    root, media, ["/bin/sh", "/agent/run.sh"], seconds, agent, kit=kit
+                )
                 cost = None
             elif editor == "oracle":
                 write(root / "answer.json", case["key"])
