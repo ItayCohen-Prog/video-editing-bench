@@ -1,0 +1,847 @@
+{
+  "cases": [
+    "inference-a",
+    "inference-b",
+    "mesh-a",
+    "mesh-b",
+    "profile-a",
+    "profile-b",
+    "routing-a",
+    "routing-b",
+    "storage-a",
+    "storage-b",
+    "sync-a",
+    "sync-b"
+  ],
+  "editor": "claude/sonnet",
+  "environment": {
+    "av": "19.1.0",
+    "bwrap": "bubblewrap 0.13.1",
+    "ffmpeg": "ffmpeg version n9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "machine": "x86_64",
+    "numpy": "2.6.0",
+    "python": "3.12.14"
+  },
+  "evaluator": "4e7ce80d221f923b4cd6633d2fa5c71c6cbf6f12f4e7b803fd4f7220b2db0e95",
+  "kit": "d6aff8130ac946034c51f870be80c89edf692b7b5941f71cae247626d674e32d",
+  "limit_seconds": 90,
+  "model": "dd961220d8f04b9f629827017a8527bae4897e4106b5539d75cd8d94798eadec",
+  "original_run": "b748202d3254d403ff4af16f7ef01f6fc531803b2e1d6101e67d14fc47a226eb",
+  "source": "38ace751779d69d318ec7e14de3db0a2d306ade22c6575bd5461a4ca75188172",
+  "suite": "1a4c0bf2bb977e0caf17016bd5f910510ec9f36597258384371596a8fd0acef7",
+  "trials": {
+    "inference-a": {
+      "artifacts": {
+        "edit.mp4": "0607c2840299ab5cb95426c99e76dcf597324525cad2fc5ff53fe3c1e8c5533a",
+        "edit.srt": "1dee45f25298a184426008641c88dbde45fe0d8215e38f32710be942867b9df5"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9525805525088035,
+        "fidelity": 0.9966055311373456,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "d2012847ec6fff25c5ad8c219ef9a0dc6006c61949ddcf812cd617ba8bb9152a",
+      "exit": 0,
+      "log": "46c245093cdd8884ce6739cdd3f09fdc8982fa62297ad504b8db52cb73c12d12",
+      "resolved": true,
+      "score": 99.045,
+      "seconds": 34.111,
+      "status": "ok",
+      "story": "inference",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 79,
+            "list_usd": 0.01243,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 2911
+          },
+          {
+            "completion_tokens": 1222,
+            "list_usd": 0.032824,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 5152
+          },
+          {
+            "completion_tokens": 1179,
+            "list_usd": 0.037866,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 6520
+          },
+          {
+            "completion_tokens": 754,
+            "list_usd": 0.037688,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 7538
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 3234,
+        "list_usd": 0.120808,
+        "prompt_tokens": 22121,
+        "served": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "verify_seconds": 0.73
+    },
+    "inference-b": {
+      "artifacts": {},
+      "components": {
+        "captions": 0.0,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 0.0,
+        "duration": 0.0,
+        "editorial": 0.0,
+        "fidelity": 0.0,
+        "mix": 0.0,
+        "motion": 0.0,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "c6bd69e00ee41073559a44f7336c2b043ddf927160e88259f6fb2fe267f41663",
+      "exit": null,
+      "log": "5886d7e294d0b78ca11e2a0d0377b1454e8cb6e431f50cd7730856a4823a819f",
+      "resolved": false,
+      "score": 0.0,
+      "seconds": 90.096,
+      "status": "timeout",
+      "story": "inference",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 278,
+            "list_usd": 0.014416,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 2910
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": false,
+        "completion_tokens": 278,
+        "list_usd": 0.014416,
+        "prompt_tokens": 2910,
+        "served": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "verify_seconds": 0.0
+    },
+    "mesh-a": {
+      "artifacts": {
+        "edit.mp4": "906ba177a90d4d9997371ac1ec4806e0d63aac2745f8a96fc9948552bbf86253",
+        "edit.srt": "9ab210daed8022cae0bbd0c7c8bb84522d48362828c7a4fe6b78306fb0833064"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9525672983506043,
+        "fidelity": 0.9950461315605342,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "1cca21baf96effe3fea6dd0837e4e166f4707cce4b1dbdc0bcd09b18c0e74ba5",
+      "exit": 0,
+      "log": "019dcbb0512fd0884ec984888a0bc7b10909883c862a9c42334200c03eead4a7",
+      "resolved": true,
+      "score": 99.041,
+      "seconds": 45.14,
+      "status": "ok",
+      "story": "mesh",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 465,
+            "list_usd": 0.01635,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 2926
+          },
+          {
+            "completion_tokens": 229,
+            "list_usd": 0.023506000000000003,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 5305
+          },
+          {
+            "completion_tokens": 1814,
+            "list_usd": 0.052536,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 8600
+          },
+          {
+            "completion_tokens": 1046,
+            "list_usd": 0.0506,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 10036
+          },
+          {
+            "completion_tokens": 411,
+            "list_usd": 0.045274,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 10292
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 3965,
+        "list_usd": 0.188266,
+        "prompt_tokens": 37159,
+        "served": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "verify_seconds": 1.038
+    },
+    "mesh-b": {
+      "artifacts": {
+        "edit.mp4": "51fdcc2758ec267cf9c86902ade8de76ff1854cadbf7bb02bc96787f1111a402",
+        "edit.srt": "be3de4eae2a9d0b5863bb722a134b953afecb79732f86d20dead0f11c7ac803d"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9525757666428336,
+        "fidelity": 0.9951968456854923,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "9ee9759a70f64347486e28ff1564a2aa470e43446f68dfb6e7a1b5859cae9436",
+      "exit": 0,
+      "log": "e5a1e32f448ce0a7a0f215d415cc5dfdc393abe326cc2e25671ed0cd3af7be1d",
+      "resolved": true,
+      "score": 99.042,
+      "seconds": 42.748,
+      "status": "ok",
+      "story": "mesh",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 448,
+            "list_usd": 0.016191999999999998,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 2929
+          },
+          {
+            "completion_tokens": 68,
+            "list_usd": 0.013316000000000001,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 3160
+          },
+          {
+            "completion_tokens": 1108,
+            "list_usd": 0.031052,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 4994
+          },
+          {
+            "completion_tokens": 963,
+            "list_usd": 0.032654,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 5757
+          },
+          {
+            "completion_tokens": 1049,
+            "list_usd": 0.038494,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 7002
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 3636,
+        "list_usd": 0.131708,
+        "prompt_tokens": 23842,
+        "served": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "verify_seconds": 0.938
+    },
+    "profile-a": {
+      "artifacts": {
+        "edit.mp4": "4593e1eb5a61387bbaf18922e126d10c29510ab473f467a9ea5d34821302f7bd",
+        "edit.srt": "f8011ab934e191e481eb02c39f41c05c4cf701bca7fb09248827de29351b146f"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9517449962082186,
+        "fidelity": 0.0,
+        "mix": 1.0,
+        "motion": 0.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "4f4610c4c0406fdb5c4eea6994084a2e1f482f4527ec8af6cd0c2feb840816dd",
+      "exit": 0,
+      "log": "36f8303f4cde7871e1ba51e75b6f846613c5e12aa114c120e142be1cb14f9cec",
+      "resolved": false,
+      "score": 65.035,
+      "seconds": 53.021,
+      "status": "ok",
+      "story": "profile",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 78,
+            "list_usd": 0.012508,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 2933
+          },
+          {
+            "completion_tokens": 958,
+            "list_usd": 0.031036,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 5365
+          },
+          {
+            "completion_tokens": 551,
+            "list_usd": 0.029074,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 5892
+          },
+          {
+            "completion_tokens": 1072,
+            "list_usd": 0.039324,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 7152
+          },
+          {
+            "completion_tokens": 923,
+            "list_usd": 0.041794,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 8142
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 3582,
+        "list_usd": 0.153736,
+        "prompt_tokens": 29484,
+        "served": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "verify_seconds": 0.608
+    },
+    "profile-b": {
+      "artifacts": {
+        "edit.mp4": "086acb5f98e30c76e45de4626c26f6405ba40f1957b39e10ca10179a7931b222",
+        "edit.srt": "5c58c79e0a351e164cd314596d1db64a40f5e613e2a36ca97fad77d7513d5f36"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9525642546158133,
+        "fidelity": 0.9957144358570476,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "e9fd1b33d8ca481723027b446600fa30352d57c2e276969a37ac41aab22ebf9d",
+      "exit": 0,
+      "log": "57dd8df2db62d93b6323362196134a21ff8dbff778d09c1280755863edf335ca",
+      "resolved": true,
+      "score": 99.043,
+      "seconds": 62.896,
+      "status": "ok",
+      "story": "profile",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 75,
+            "list_usd": 0.012478,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 2933
+          },
+          {
+            "completion_tokens": 2048,
+            "list_usd": 0.043488,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 5753
+          },
+          {
+            "completion_tokens": 1173,
+            "list_usd": 0.042206,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 7620
+          },
+          {
+            "completion_tokens": 462,
+            "list_usd": 0.036132,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 7879
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 3758,
+        "list_usd": 0.134304,
+        "prompt_tokens": 24185,
+        "served": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "verify_seconds": 0.812
+    },
+    "routing-a": {
+      "artifacts": {
+        "edit.mp4": "2f0fb2d550492e0776c3a4e6c0da50f1010e4c363dd5daca4fd8b407aa10324d",
+        "edit.srt": "364d2411f2b7056e8ac50ea924ec96fafcdff124ad20df1d68c29906bfa6323e"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9525088077373212,
+        "fidelity": 0.9943168057922122,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "a20227c451155c12cbbbecbdecff2692b88b4ac6c01e0004e669b5c438764e51",
+      "exit": 0,
+      "log": "a7b3e535c46e80fdc108782d1dc131c214f4b06260e5ddcd014992bafcf6aec0",
+      "resolved": true,
+      "score": 99.039,
+      "seconds": 49.205,
+      "status": "ok",
+      "story": "routing",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 76,
+            "list_usd": 0.012480000000000002,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 2931
+          },
+          {
+            "completion_tokens": 1151,
+            "list_usd": 0.032178,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 5168
+          },
+          {
+            "completion_tokens": 1180,
+            "list_usd": 0.037664,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 6467
+          },
+          {
+            "completion_tokens": 1194,
+            "list_usd": 0.041948,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 7503
+          },
+          {
+            "completion_tokens": 996,
+            "list_usd": 0.04088,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 7731
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 4597,
+        "list_usd": 0.16515,
+        "prompt_tokens": 29800,
+        "served": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "verify_seconds": 0.94
+    },
+    "routing-b": {
+      "artifacts": {
+        "edit.mp4": "5d379fdb409fbf4a182ef18f052cea0950d7d3d5509a92d1ff4bd2c515c8aafa",
+        "edit.srt": "b40ee6396c933a10d2a52ce7605ab4eea856111ca7e983a6dcae22af8629909d"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9497724375076503,
+        "fidelity": 0.0,
+        "mix": 1.0,
+        "motion": 0.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "40ebae9eae155cfe7cee22012ca1e97e4037d287c8a0bacb722ef149b1bf257f",
+      "exit": 0,
+      "log": "7f1a1a75c76b3528a6b1772ea464e05a2fce121e35ed28d46a0e3d8adab2fd1f",
+      "resolved": false,
+      "score": 64.995,
+      "seconds": 55.709,
+      "status": "ok",
+      "story": "routing",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 76,
+            "list_usd": 0.012472,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 2929
+          },
+          {
+            "completion_tokens": 1348,
+            "list_usd": 0.036132000000000004,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 5664
+          },
+          {
+            "completion_tokens": 1084,
+            "list_usd": 0.037304000000000004,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 6617
+          },
+          {
+            "completion_tokens": 1083,
+            "list_usd": 0.041398000000000004,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 7643
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 3591,
+        "list_usd": 0.127306,
+        "prompt_tokens": 22853,
+        "served": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "verify_seconds": 0.689
+    },
+    "storage-a": {
+      "artifacts": {},
+      "components": {
+        "captions": 0.0,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 0.0,
+        "duration": 0.0,
+        "editorial": 0.0,
+        "fidelity": 0.0,
+        "mix": 0.0,
+        "motion": 0.0,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "6ec62219896653131849f93abf4529151e40931807f0ff7a1879df67bd1351b8",
+      "exit": 1,
+      "log": "44ae56def64dcc264a6cdff000491ced6e67eb60e7ac7ad0fb9c03be6401c479",
+      "resolved": false,
+      "score": 0.0,
+      "seconds": 78.859,
+      "status": "exit",
+      "story": "storage",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 346,
+            "list_usd": 0.015172,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 2929
+          },
+          {
+            "completion_tokens": 1440,
+            "list_usd": 0.037036,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 5660
+          },
+          {
+            "completion_tokens": 1129,
+            "list_usd": 0.038134,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 6712
+          },
+          {
+            "completion_tokens": 1255,
+            "list_usd": 0.043338,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 7698
+          },
+          {
+            "completion_tokens": 1121,
+            "list_usd": 0.045338,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 8533
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 5291,
+        "list_usd": 0.179018,
+        "prompt_tokens": 31532,
+        "served": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "verify_seconds": 0.0
+    },
+    "storage-b": {
+      "artifacts": {},
+      "components": {
+        "captions": 0.0,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 0.0,
+        "duration": 0.0,
+        "editorial": 0.0,
+        "fidelity": 0.0,
+        "mix": 0.0,
+        "motion": 0.0,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "6ec62219896653131849f93abf4529151e40931807f0ff7a1879df67bd1351b8",
+      "exit": 1,
+      "log": "574f36a63f0fdd4829880c00e87aac6d63b6f91d4a77db133ca0d2a0d52461ff",
+      "resolved": false,
+      "score": 0.0,
+      "seconds": 43.911,
+      "status": "exit",
+      "story": "storage",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 312,
+            "list_usd": 0.014844,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 2932
+          },
+          {
+            "completion_tokens": 1508,
+            "list_usd": 0.034668000000000004,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 4898
+          },
+          {
+            "completion_tokens": 907,
+            "list_usd": 0.031458,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 5598
+          },
+          {
+            "completion_tokens": 864,
+            "list_usd": 0.03456,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 6481
+          },
+          {
+            "completion_tokens": 899,
+            "list_usd": 0.039974,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 7747
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 4490,
+        "list_usd": 0.155504,
+        "prompt_tokens": 27656,
+        "served": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "verify_seconds": 0.0
+    },
+    "sync-a": {
+      "artifacts": {
+        "edit.mp4": "26bd2ce285b44ca40f3972a0748de6c7d29558605f812bf668353b67f63e9233",
+        "edit.srt": "4f064e4ea77dd55d15dcdefdaf62e56eefdfcb1269b5c23394decdbbdf26bc3d"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9534358045972182,
+        "fidelity": 0.0,
+        "mix": 1.0,
+        "motion": 0.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "a13e29ffae13993417d7e65d3f0cf594434cc6708d29e3932c94d9367bfda9f5",
+      "exit": 0,
+      "log": "ea33cb9c49a5f66687ee627000266a8f3f4fd3a879e7e978f00c7e60d2455ae9",
+      "resolved": false,
+      "score": 65.069,
+      "seconds": 72.568,
+      "status": "ok",
+      "story": "sync",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 324,
+            "list_usd": 0.01498,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 2936
+          },
+          {
+            "completion_tokens": 1233,
+            "list_usd": 0.03469,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 5591
+          },
+          {
+            "completion_tokens": 555,
+            "list_usd": 0.029962,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 6104
+          },
+          {
+            "completion_tokens": 1302,
+            "list_usd": 0.042232000000000006,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 7304
+          },
+          {
+            "completion_tokens": 1138,
+            "list_usd": 0.04528,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 8476
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 4552,
+        "list_usd": 0.167144,
+        "prompt_tokens": 30411,
+        "served": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "verify_seconds": 0.655
+    },
+    "sync-b": {
+      "artifacts": {
+        "edit.mp4": "3e46f15b47a1f177dc0cc107f66b94eade41c094e3bdc93a33ee56909867f03e",
+        "edit.srt": "26932b0d322344fe2636f2f3b034305dcb4afcf42c325ad6131a58a7c276b87d"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9550975071803086,
+        "fidelity": 0.0,
+        "mix": 1.0,
+        "motion": 0.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "27b6b9ef9e0088a96c283def4909d8f20ab284fcf33afd2e71d4a75046a89ed9",
+      "exit": 0,
+      "log": "148a43cfe78ad642b828e352efbc20729fc1dd4eb141fa4bb3a1481654c8e51c",
+      "resolved": false,
+      "score": 65.102,
+      "seconds": 47.56,
+      "status": "ok",
+      "story": "sync",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 436,
+            "list_usd": 0.016107999999999997,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 2938
+          },
+          {
+            "completion_tokens": 1344,
+            "list_usd": 0.032112,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 4669
+          },
+          {
+            "completion_tokens": 707,
+            "list_usd": 0.02783,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 5191
+          },
+          {
+            "completion_tokens": 1029,
+            "list_usd": 0.035858,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 6393
+          },
+          {
+            "completion_tokens": 911,
+            "list_usd": 0.038838,
+            "model": "claude-sonnet-5-5",
+            "prompt_tokens": 7433
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 4427,
+        "list_usd": 0.150746,
+        "prompt_tokens": 26624,
+        "served": [
+          "claude-sonnet-5-5"
+        ]
+      },
+      "verify_seconds": 0.646
+    }
+  }
+}

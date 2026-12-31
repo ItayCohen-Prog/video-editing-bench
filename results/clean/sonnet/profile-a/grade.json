@@ -1,0 +1,270 @@
+{
+  "audio": {
+    "gap_dbfs": -88.25,
+    "peak": 0.77291,
+    "phrases": [
+      {
+        "aligned": true,
+        "at": 0,
+        "correlation": 1.0,
+        "dbfs": -21.01,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 13,
+        "correlation": 0.9999,
+        "dbfs": -21.01,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 39,
+        "correlation": 0.9999,
+        "dbfs": -21.0,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 64,
+        "correlation": 0.9999,
+        "dbfs": -21.0,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 85,
+        "correlation": 0.9998,
+        "dbfs": -21.02,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 105,
+        "correlation": 0.9999,
+        "dbfs": -21.01,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 127,
+        "correlation": 0.9999,
+        "dbfs": -21.0,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 153,
+        "correlation": 0.9999,
+        "dbfs": -21.0,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 176,
+        "correlation": 0.9999,
+        "dbfs": -21.0,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 198,
+        "correlation": 0.9999,
+        "dbfs": -21.0,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      }
+    ]
+  },
+  "components": {
+    "captions": 1.0,
+    "color": 1.0,
+    "coverage": 1.0,
+    "cutaway": 1.0,
+    "cuts": 1.0,
+    "dialogue": 1.0,
+    "duration": 1.0,
+    "editorial": 0.952560750234095,
+    "fidelity": 0.9957951685220667,
+    "mix": 1.0,
+    "motion": 1.0,
+    "sync": 1.0
+  },
+  "gates": {
+    "cuts": true,
+    "fidelity": true,
+    "hook": true,
+    "length": true,
+    "picture": true,
+    "speech": true,
+    "subtitles": true
+  },
+  "resolved": true,
+  "reward": {
+    "contributions": {
+      "edit": -7.676682399999154e-06,
+      "story": 0.0,
+      "sync": 0.0,
+      "visual": -0.00028837876362387
+    },
+    "measurements": {
+      "edit": [
+        0.9999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "shots": [
+        [
+          "roll-7",
+          4,
+          40
+        ],
+        [
+          "roll-6",
+          9,
+          55
+        ],
+        [
+          "roll-2",
+          5,
+          28
+        ],
+        [
+          "roll-4",
+          4,
+          16
+        ],
+        [
+          "roll-2",
+          40,
+          47
+        ],
+        [
+          "roll-8",
+          3,
+          52
+        ],
+        [
+          "roll-3",
+          4,
+          46
+        ]
+      ],
+      "story": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual": [
+        -9.97e-05,
+        -2.74e-05,
+        0.0,
+        -3.18e-05,
+        -1.62e-05,
+        -6.92e-05,
+        0.0,
+        0.0,
+        -5.28e-05,
+        -6.4e-06,
+        1.23e-05,
+        -1.68e-05,
+        -7.11e-05,
+        -8.06e-05,
+        -4.83e-05
+      ]
+    },
+    "score": 0.952560750234095,
+    "utility": -0.0002960554460238692
+  },
+  "score": 99.043,
+  "srt": {
+    "count": 10,
+    "matched": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "video": {
+    "bad_frames": [],
+    "cuts": [
+      36,
+      82,
+      105,
+      117,
+      124,
+      173
+    ],
+    "decoded": 215,
+    "exact": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "expected": 215,
+    "features": [
+      0.40153070591216866,
+      0.929145751997482,
+      0.005638930932648361,
+      1.1029604077339172,
+      0.03452200511860293,
+      0.034820520124116607,
+      0.7935423060905101,
+      0.6238877288130826,
+      0.5209743976593018,
+      1.1694961786270142
+    ],
+    "hook": true
+  }
+}

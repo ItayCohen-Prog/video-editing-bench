@@ -14,7 +14,7 @@ from training.data import HELD_OUT
 BASE = Path(__file__).resolve().parents[1] / "veb"
 
 
-def voices(stories):
+def voices(stories, destination=BASE / "assets/speech.npz"):
     lib = espeakng_loader.load_library()
     sr = lib.espeak_Initialize(2, 0, espeakng_loader.get_data_path().encode(), 0)
     if sr <= 0 or lib.espeak_SetVoiceByName(b"en-us"):
@@ -42,7 +42,7 @@ def voices(stories):
                 raw = raw[max(0, active[0] - sr // 50) : active[-1] + sr // 25]
                 samples = np.interp(np.arange(0, len(raw), sr / 24000), np.arange(len(raw)), raw)
                 clips[phrase] = np.pad(samples.astype("<i2"), (0, -len(samples) % 1200))
-    np.savez_compressed(BASE / "assets/speech.npz", **clips)
+    np.savez_compressed(destination, **clips)
 
 
 def plates(root):

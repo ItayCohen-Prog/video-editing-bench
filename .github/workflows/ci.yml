@@ -51,3 +51,19 @@ jobs:
           trials = json.loads(Path('runs/external/run.json').read_text())['trials']
           assert all(t["status"] == "ok" and len(t["artifacts"]) == 2 for t in trials.values())
           PY
+      - name: Grade a real archived agent submission from the wheel
+        run: |
+          uv build --wheel --out-dir "$RUNNER_TEMP/dist"
+          uv venv --python 3.12 "$RUNNER_TEMP/installed"
+          uv pip install --python "$RUNNER_TEMP/installed/bin/python" "$RUNNER_TEMP"/dist/*.whl
+          project="$PWD"
+          cd "$RUNNER_TEMP"
+          installed/bin/veb build agent-suite --only profile
+          installed/bin/veb grade agent-suite profile-a "$project/results/clean/sonnet/profile-a" > submission.json
+          installed/bin/python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path("submission.json").read_text())
+          print(result)
+          assert result["resolved"] and len(result["reward"]["contributions"]) == 4
+          PY

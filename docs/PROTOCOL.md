@@ -68,8 +68,8 @@ Only expose the public media and brief to that controller. Use `--agent`
 to evaluate its emitted program. Record external authoring time, tokens and
 cost separately. This measures the emitted program. An interactive
 controller needs a chat-compatible gateway or an adapter following
-[driver.py](../veb/driver.py). No provider-specific CLI is bundled or
-claimed to have been evaluated.
+[driver.py](../veb/driver.py). No provider-specific CLI is
+included in the Python package. See the live Claude Code runs below.
 
 **Grade a flat export.** Create a directory containing the two deliverables.
 
@@ -100,13 +100,62 @@ replaces the lift field. Without corrections the kit trusts the bin.
 `--no-kit` withholds the helper and removes it from the chat instructions.
 Keep these protocols separate. Built-ins use assistance.
 
-The timer covers startup, the controller loop and rendering. Cost is
+The timer covers startup, the controller loop and rendering. For HTTP, cost is
 the sum of reported input and output tokens times the configured per-million
 rates. The harness does not infer missing rates. Caching, volume discounts,
 external authoring, electricity and local tool licenses are outside that
 estimate. Missing usage or prices yield unknown cost. Built-in editors
 make no API calls. Record the machine and changes to local tools when
 comparing times.
+
+## Subscription policies
+
+The two example policies require the signed-in Claude Code CLI. The published
+experiment used 2.1.346. Sign in to a subscription first. Run these commands
+only on material you can send to the provider. They consume subscription
+capacity. The authentication guard rejects API-key mode. Confirm your plan
+and overage settings independently. The harness has no access to an invoice.
+
+```sh
+uv run --frozen veb run runs/clean runs/first --driver examples/haiku.json --only profile-a
+uv run --frozen veb replay runs/clean runs/first
+uv run --frozen veb run runs/clean runs/second --driver examples/sonnet.json --only profile-a
+uv run --frozen veb board runs/first/run.json runs/second/run.json
+```
+
+Both aliases can change over time. The host starts a new print-mode process
+per turn in a fresh directory with the message history over stdin. Safe mode,
+an empty native tool set and strict MCP configuration exclude the normal IDE
+and local toolchain. The CLI is trusted infrastructure outside Bubblewrap.
+The public brief, bin and later shell observations go to the provider. The
+model supplies actions. All model-written shell commands go to the isolated
+work directory. Use a machine without managed plugins or hooks when isolation
+from local customization matters.
+
+A trial ends after five replies including the mandatory done action, or
+after 90 seconds by default. Failure to signal done is an exit, even if a
+render was created. Each print request has a USD 0.15 CLI budget setting.
+Each returned receipt includes the served model, total input (including
+cache reads and creation), output tokens and the CLI list estimate. Timeout
+reports preserve completed receipts. A partial sum excludes interrupted
+calls. The timer includes CLI login checks and verification commands chosen
+by the model. Host grading is timed separately. Infrastructure failures
+abort publication. Do not silently run another trial in place of an exit.
+
+The public agent cohort was frozen at commit 030388b. The only subsequent
+driver diff makes the default subprocess return-code policy explicit. Keep
+the source fingerprint from the trial. To grade an existing run under a
+different evaluator, use a new output directory.
+
+```sh
+uv run veb rescore runs/clean results/clean/sonnet runs/reevaluated
+uv run veb replay runs/clean runs/reevaluated
+```
+
+Regrading checks suite and submission hashes, copies the transcripts,
+records the original report digest and preserves time, usage and status.
+It cannot recover an interrupted request. Only publish reviewed logs from
+public inputs, since tool outputs can include sensitive details.
 
 ## Scoring and gates
 
@@ -120,16 +169,17 @@ Infrastructure errors stop the run. The score is the weighted sum below.
 | Component | Points | Measurement |
 |---|---:|---|
 | Duration | 5 | Linear decay from exact to zero at ten frames of error |
-| Dialogue | 15 | Fraction of expected phrases found in increasing time order |
-| Sync | 15 | Waveform matches within 600 samples of their target |
+| Dialogue | 12 | Fraction of expected phrases found in increasing time order |
+| Sync | 12 | Waveform matches within 600 samples of their target |
 | Mix | 5 | Matched phrase RMS within 1.5 dB of −21 dBFS, gated by peak and gaps |
-| Captions | 15 | Cue F1, exact normalized whitespace and wording, each edge within 50 ms |
-| Coverage | 14 | Per-frame luma match in title, footage and footer regions |
+| Captions | 12 | Cue F1, exact normalized whitespace and wording, each edge within 50 ms |
+| Coverage | 11 | Per-frame luma match in title, footage and footer regions |
 | Cuts | 8 | Both sides of each exact boundary match, including insert and return |
 | Cutaway | 5 | Matching fraction inside the requested insert |
 | Color | 4 | Matching frames with absolute mean Y bias and mean chroma error each below 3 |
 | Motion | 4 | Matching frames with moving footer error below 3 |
-| Fidelity | 10 | Coverage-weighted preference over a degraded anchor, see [model card](MODEL.md) |
+| Fidelity | 2 | Coverage-weighted preference over a degraded screen anchor, see [diagnostic](FIDELITY.md) |
+| Editorial | 20 | [Pairwise reward](MODEL.md) using shot, voice, rhythm and caption features |
 
 Normalized waveform correlation must reach 0.82. Use the strongest match
 across all offsets for each source phrase. The sample peak must be at most
@@ -153,9 +203,9 @@ the reports. Use trusted execution for competitive submissions.
 
 ## Blind review
 
-Generate an independently shuffled packet per rater. Both runs need
-distinct, complete renders with valid captions. Byte-identical pairs
-are omitted. The packer checks saved hashes. Distribute only each
+Generate an independently shuffled packet per rater. Only pairs of distinct
+decodable submissions enter the study. An invalid or missing sidecar displays
+as absent captions. Byte-identical pairs and failed sessions are omitted. The packer checks saved hashes. Distribute only each
 `review/` directory and any applicable attribution for private assets.
 
 ```sh
@@ -178,6 +228,79 @@ two ties as agreement. These are descriptive rates without chance
 correction. Use independent raters and disclose exclusions and counts.
 Unit tests use simulated ballots solely for validation. No edit-level
 human study is reported with this release.
+
+The private key records the story and learned utility of both renders. With
+decisive ballots across at least four source stories, estimate a nonnegative
+scale from blind viewer preferences. The cross-fitted report holds out both
+clients and all raters for each test production. Ties are counted and excluded
+from this conditional probability model. Use the resulting calibration on
+fresh productions from the same population with the same judge version.
+
+```sh
+uv run veb calibrate private/rater1 private/rater2 > private/pilot.json
+uv run veb compare runs/assembly runs/matching profile-a
+uv run veb compare runs/new-first runs/new-second new-topic-a --calibration private/pilot.json
+```
+
+The default comparison prints a signed utility difference and contributions.
+Only a supplied calibration adds a probability. Refit when the judge changes.
+The four-story guard is a computational minimum. It does not establish
+statistical power. For inference commission independent viewers, use
+balanced sides and multiple systems, and reserve fresh stories.
+
+## Complete-edit trade-offs
+
+The [registered study](../training/study.json) uses both client briefs on
+six public productions. It is separate from the comparison of editor runs
+above. The first 12 pairs have two prespecified, competing faults. A further
+six pairs were selected to disagree between the original reward and a
+version with all 12 editorial weights set to one. The six intentionally
+oversample disagreements and cannot estimate the natural frequency of such
+errors. Media hashes and pair membership were frozen before any ballots.
+Do not reselect the pairs under a later scorer.
+
+Run from the repository with the public seed-17 suite. Use a fresh packet
+directory for each viewer, with the same render pool. Only share the
+`review/` subdirectory. It contains anonymized video filenames, the notes
+and the synchronized caption track. Keep the key and render pool private.
+
+```sh
+uv run --frozen veb build runs/study
+uv run --frozen python -m training.tradeoffs runs/study private/pool private/viewer1
+uv run --frozen python -m training.tradeoffs runs/study private/pool private/viewer2
+uv run --frozen python -m training.ballots runs/study private/pool private/margins.json --design
+```
+
+Collect permission before publishing responses. A viewer watches both
+sides with audio, weighs the whole brief and selects A, B or a tie.
+The page waits for both playback-end events. It cannot prove attention
+or prevent seeking. For each rater, store the downloaded `votes.json`
+beside the packet’s `key.json`. Alternatively, if a viewer returns the
+displayed A/B/T code, use the second command with that packet alone.
+It prompts for the code, refuses to overwrite a ballot and fits the
+single-viewer pilot. Use the first command to pool the completed packets.
+
+```sh
+uv run --frozen python -m training.ballots runs/study private/pool private/pooled.json private/viewer1 private/viewer2
+uv run --frozen python -m training.ballots runs/study private/pool private/pilot.json private/viewer1 --record
+```
+
+The importer regrades the frozen MP4/SRT files. It checks the brief,
+displayed captions, movie hashes, packet mapping and vote count. It rejects
+reused packet IDs. Allocate exactly one packet to each independent viewer.
+The key binds the order to the packet. It does not authenticate identity.
+The report contains per-pair responses in canonical order. Treat them as
+private until publication is authorized.
+
+Each comparator gets its own nonnegative temperature fitted by log loss.
+Use a grid from 0 to 4 in .01 steps after dividing training margins by
+their root mean square. Hold out an entire production, both clients and
+all voters at once. The raw agreement metric scores exact ties as half.
+Report ties separately and condition preference estimates on a decisive
+vote. Report fixed and actively sampled comparisons separately. Preserve
+the pooled table only as an audit. A single viewer cannot establish
+inter-rater reliability. Use the full-fit scale only for comparisons on
+new productions with the same judge, through `veb compare --calibration`.
 
 ## Isolation boundary
 
