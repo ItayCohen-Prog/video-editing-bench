@@ -64,3 +64,9 @@ color-corrected and dubbed. The same CC BY 2.0 attribution applies.
   and procedurally animated FFmpeg test patterns. Both held-out stress tests
   use the CC BY 2.0 public stories. Agent renders in both tracks are
   adaptations of those same twelve screen recordings. Preserve this notice.
+
+The additional out-of-training comparison set in `training/transfer.json`
+uses original synthetic lessons and speech from eSpeak NG and moving
+FFmpeg `testsrc` patterns. The original development set uses `testsrc2`.
+Neither needs external footage. The 36 registered blind-review stimuli
+are adaptations of the public stories and retain their CC BY 2.0 attribution.

@@ -181,8 +181,11 @@ exploratory and reuses the public stories.
 
 | [Orderings recovered](../training/contrast.json) | All 1,440 | 1,217 with conflicting edit evidence |
 |---|---:|---:|
-| Learned utility | **82.99%** | **79.87%** |
-| Mean edit weight on every feature, same human components | 76.46% | 72.15% |
+| Learned utility | 82.99% | 79.87% |
+| One nearest neighbor | 96.18% | 95.48% |
+| Three nearest neighbors | 99.24% | 99.10% |
+| Inverse development SD, same human components | 79.51% | 75.76% |
+| Mean edit weight, same human components | 76.46% | 72.14% |
 | Unit edit weights, same human components | 75.97% | 71.73% |
 | Sum of the 12 measurements only | 74.10% | 69.35% |
 | Human components alone | 69.17% | 65.98% |
@@ -198,6 +201,54 @@ comparison of shared clips together. That small number of groups limits
 generalization. The [export hashes and check scores](../training/checks.json)
 allow auditing which films were reused. The verifier never supplies a
 learning target or feature.
+
+### Can a lookup table do better?
+
+Yes, for familiar faults. The development renders have a recognizable
+signature. Score each by its fraction of wins in the original 576 training
+comparisons. Use the closest 12-dimensional edit vector in Euclidean
+distance or average over the first three. Stable file order breaks ties in
+distance. Neither version uses intervention names. The inverse SD baseline
+uses the distribution of all 400 development renders, with a floor of
+10⁻⁷ and weights normalized to the same sum as the learned coefficients.
+
+A three-neighbor lookup achieves 99.24% on the competing-fault test.
+Its 69.27% on the separate 192-pair sensitivity challenge shows how poorly
+the same shortcut can transfer. The linear utility also loses accuracy
+when the relative severity of two kinds of fault changes.
+
+### New sources with unfamiliar combinations
+
+Freeze the evaluator, change the source seed, topics and background
+generator, then cross the eight stress-test faults on six new productions.
+For each of 12 briefs render one control, eight single defects and eight
+double defects. Pair each single with all six double defects that do not
+contain it. This produces 576 comparisons from 204 fresh exports. The
+editorial template and renderer are shared with the training lab. The
+operators were absent from training, but known from the earlier regression
+test. This exercise measures transfer under a change in fault distribution.
+
+| [Orderings recovered](../training/generalization.json) | All 576 | 545 conflicts |
+|---|---:|---:|
+| Learned utility | 69.97% | 68.26% |
+| One nearest neighbor | 66.58% | 64.68% |
+| Three nearest neighbors | 66.84% | 64.95% |
+| Inverse development SD, same human components | 71.53% | 69.91% |
+| Mean edit weight, same human components | 72.40% | 70.83% |
+| Unit edit weights, same human components | 72.57% | 71.01% |
+| Sum of the 12 measurements only | 68.23% | 66.42% |
+| Human components alone | 66.84% | 64.95% |
+| Deterministic checks alone, 78 points | 70.49% | 69.72% |
+| Edge loss | 70.49% | 69.08% |
+
+The learned ranker beats three-neighbor retrieval by 3.13 percentage
+points [2.26, 4.25] and loses to unit weights by 2.60 points [1.74,
+3.47]. The difference from deterministic checks is −0.52 points [−1.39,
+0.35]. These intervals describe resampling the six new productions with
+the fault mix fixed. Counting faults weights a single typo and a long
+audio drift equally. There is **no consistent advantage for learned
+weights** across these tests. Retain the model and publish this negative
+result. Tuning against this split would need another independent test.
 
 ### Human validation of the complete reward
 
@@ -240,8 +291,9 @@ uv run --with duckdb python -m training.annotations runs/data
 uv run python -m training.adverts runs/data training/adverts.json
 uv run veb build runs/test-source
 uv run --with espeakng-loader==0.2.4 python -m training.lab runs/lab runs/test-source
+uv run --with espeakng-loader==0.2.4 python -m training.transfer runs/transfer
 uv run python -m training.contrast --measure runs/test-source runs/lab/exports/test
 ```
 
-Run the two offline fits again. See [licenses](SOURCES.md) before using
+Run the two offline fits and the contrast analysis again. See [licenses](SOURCES.md) before using
 any trained bundle. Only code is MIT across the entire repository.

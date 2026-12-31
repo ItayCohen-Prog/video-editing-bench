@@ -155,12 +155,17 @@ override a failed gate.
 | 2,160 implicit message-support comparisons | 85.74% | Duration 55.09%, overlap 85.72% |
 | 432 controlled defect comparisons | 100% | Edge loss 73.38%, equal sum 98.50% |
 | 192 regression comparisons | 97.66% | Edge loss 69.53%, equal sum 97.66% |
-| 1,440 competing fault comparisons | 82.99% | Equal weights with human components 75.97%, checks 76.04% |
+| 1,440 competing fault comparisons | 82.99% | Three neighbors 99.24%, unit weights 75.97%, checks 76.04% |
+| 576 competing faults on new sources | 69.97% | Three neighbors 66.84%, unit weights 72.57%, checks 70.49% |
 
 On the original stress tests the learned weights tie unit weights when
 both keep the same human components. The [competing fault test](docs/MODEL.md#does-learning-the-edit-weights-change-anything)
 compares single problems with **different** two-fault combinations.
-The target is fewer injected defects. The comparisons reuse six stories.
+The target is fewer injected defects. Nearest-neighbor retrieval is strongest
+on familiar defects. The new-source comparison changes the six productions
+and uses eight error types excluded from training. On that test unit
+weights beat the learned ranker. Its advantage over simple checks does
+not generalize across both sets.
 
 The visual head improves Brier score on human votes from .2471 to .2465
 relative to sharpness. Spatial-only features did better still. No human

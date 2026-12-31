@@ -206,3 +206,24 @@ reported USD 0.2000446 equivalent, independent of the tournament and the
 USD 0.0001324 login probe. No metered API key or cloud GPU was used. This
 is a functionality check on the PR branch. Replacing either one-shot trial
 with the validation result would give the policy an extra attempt.
+
+## 13. Test for memorized defect signatures
+
+A second independent review reproduced a much stronger baseline using the
+same weak labels. Estimate the fraction of wins per development export.
+Predict that fraction using either the closest example or the mean of the
+three closest examples in unscaled 12-dimensional edit space. No question,
+editor name or fault identifier enters the distance. Ties in distance use
+stable development file order. Report both baselines, including on the
+viewer panel. The method performs very well with the same injected faults.
+Changing just the source topic did not prevent a shortcut.
+
+Keep the reward frozen. Measure transfer on six other source stories using
+a different FFmpeg pattern and eight fault families excluded from fitting.
+Reuse the intervention-count target, the full Cartesian contrast and the
+conflict subset. The [generation protocol](../training/transfer.py) was
+committed before measuring. The transformations were previously used to
+diagnose sensitivity on public sources. No claim of blind algorithm
+selection, natural error frequencies or validation of human preference.
+The gap between internal and external performance is a known risk in
+[distribution-shift evaluation](https://proceedings.mlr.press/v139/koh21a.html).
