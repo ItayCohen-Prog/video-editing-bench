@@ -1,0 +1,81 @@
+{
+  "adverts": {
+    "coefficients": [
+      -2.123124914,
+      -2.613269985,
+      3.384218892,
+      18.300466313,
+      0.277263487,
+      -0.350812485,
+      0.16494938,
+      4.109524045,
+      0.406962717,
+      -0.661948251,
+      -0.754371398,
+      2.969893461,
+      0.652822927,
+      -0.233027357,
+      1.065284916
+    ],
+    "factor": 0.0,
+    "features": [
+      "detail",
+      "contrast",
+      "clipping",
+      "texture_variation",
+      "motion",
+      "jerk",
+      "freeze",
+      "cut_rate",
+      "peak_motion",
+      "opening_energy",
+      "opening_change",
+      "range",
+      "drift",
+      "rhythm",
+      "ending_energy"
+    ]
+  },
+  "story": {
+    "coefficients": [
+      1.00622354,
+      0.994635918,
+      0.875630126,
+      0.261300259,
+      1.472258507,
+      1.650766481,
+      -0.022310651,
+      0.090861992,
+      0.038478146
+    ],
+    "factor": 1.69,
+    "features": [
+      "support",
+      "precision",
+      "recall",
+      "opener",
+      "sequence",
+      "edits",
+      "pacing",
+      "count",
+      "runtime"
+    ]
+  },
+  "sync": {
+    "coefficients": [
+      -0.522614296,
+      -0.873491489,
+      -0.619811968,
+      -0.428038457,
+      -0.771631479
+    ],
+    "factor": 2.1,
+    "features": [
+      "absolute",
+      "threshold",
+      "lead",
+      "late",
+      "severe"
+    ]
+  }
+}
