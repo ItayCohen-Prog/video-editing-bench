@@ -3,7 +3,7 @@ from pathlib import Path
 
 from veb.common import BASE, digest, fingerprint, read
 from veb.grade import WEIGHTS
-from veb.report import board, evaluator
+from veb.report import artifacts, board, evaluator
 
 
 def test_leaderboard_recomputes_from_evidence():
@@ -14,11 +14,12 @@ def test_leaderboard_recomputes_from_evidence():
             read(folder / f"{editor}.json")
             for editor in ("assembly", "greedy", "matching", "signal")
         ]
+        reports.extend(read(folder / k / "run.json") for k in ("haiku", "sonnet"))
         assert board(reports) in (root / "README.md").read_text()
         reports.append(read(folder / "oracle.json"))
         rows = [json.loads(line) for line in (folder / "evidence.jsonl").read_text().splitlines()]
         evidence = {(r["editor"], r["case"]): r["grade"] for r in rows}
-        assert len(evidence) == len(rows) == 60
+        assert len(evidence) == len(rows) == 84
         for report in reports:
             assert report["evaluator"] == evaluator()
             assert report["kit"] == digest(BASE / "render.py")
@@ -28,14 +29,40 @@ def test_leaderboard_recomputes_from_evidence():
                 sha = fingerprint([sha, digest(BASE / "recover.py")])
             if editor == "oracle":
                 sha = report["kit"]
+            if editor.startswith("claude/"):
+                editor = editor.split("/")[1]
+                driver = "a779758eab7bcf4a6f12c629340dee48e58241a3ef82aefe499d25c8f4c767b6"
+                sha = fingerprint([read(Path(f"examples/{editor}.json")), driver])
+                original = folder / editor / "original.json"
+                assert digest(original) == report["original_run"]
+                first = read(original)
+                assert first["cases"] == report["cases"] and len(first["cases"]) == 12
             assert report["source"] == sha
             for name, row in report["trials"].items():
                 result = evidence[editor, name]
-                assert row["status"] == "ok"
+                if editor in ("haiku", "sonnet"):
+                    out = folder / editor / name
+                    for k in ("seconds", "status", "artifacts", "cost_usd", "usage"):
+                        assert row[k] == first["trials"][name][k]
+                    assert row["artifacts"] == artifacts(out)
+                    assert row["log"] == digest(out / "agent.log")
+                    assert read(out / "grade.json") == result
+                    assert row["evidence"] == digest(out / "grade.json")
+                    calls = row["usage"]["calls"]
+                    assert row["usage"]["list_usd"] == round(sum(c["list_usd"] for c in calls), 9)
+                    assert 0 <= len(calls) <= 5
+                    assert row["cost_usd"] == 0
+                    if row["status"] != "ok":
+                        assert row["score"] == 0 and not row["resolved"]
+                        continue
+                else:
+                    assert row["status"] == "ok"
                 assert row["score"] == round(
                     sum(w * result["components"][k] for k, w in WEIGHTS.items()), 3
                 )
                 assert row["resolved"] == all(result["gates"].values())
+                assert report["model"] == digest(BASE / "reward.json")
+                assert row["components"] == result["components"]
                 if editor == "oracle":
                     assert row["resolved"]
                     if track == "clean" and name.startswith("profile"):
