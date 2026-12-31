@@ -15,5 +15,12 @@ def suite(tmp_path_factory):
 def oracle(suite, tmp_path_factory):
     dest = tmp_path_factory.mktemp("reference") / "renders"
     report = run(suite, dest, "oracle", 40)
-    assert all(t["resolved"] for t in report["trials"].values())
+    for name, trial in report["trials"].items():
+        folder = dest / name
+        if not trial["resolved"]:
+            pytest.fail(
+                f"{name} failed with exit {trial['exit']}\n"
+                f"{(folder / 'agent.log').read_text()}\n"
+                f"{(folder / 'grade.json').read_text()}"
+            )
     return dest
