@@ -68,8 +68,8 @@ Only expose the public media and brief to that controller. Use `--agent`
 to evaluate its emitted program. Record external authoring time, tokens and
 cost separately. This measures the emitted program. An interactive
 controller needs a chat-compatible gateway or an adapter following
-[driver.py](../veb/driver.py). No provider-specific CLI is bundled or
-claimed to have been evaluated.
+[driver.py](../veb/driver.py). No provider-specific CLI is
+included in the Python package. See the live Claude Code runs below.
 
 **Grade a flat export.** Create a directory containing the two deliverables.
 
