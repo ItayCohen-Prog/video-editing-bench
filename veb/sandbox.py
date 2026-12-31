@@ -140,7 +140,7 @@ def attempt(media, case, dest, editor, seconds, agent=None, driver=None, kit=Tru
                 )
             else:
                 code, output = execute(root, media, ["baseline", editor], seconds)
-            status = "ok" if code == 0 else "exit"
+            status = "timeout" if code is None else ("ok" if code == 0 else "exit")
         except subprocess.TimeoutExpired:
             status, code, output = "timeout", None, "Wall time exceeded"
             if driver:

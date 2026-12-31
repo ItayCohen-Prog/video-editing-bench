@@ -60,7 +60,9 @@ def main():
     elif args.cmd == "run":
         config = read(args.driver) if args.driver else None
         name = args.editor or (
-            "agent/" + args.agent.name if args.agent else "chat/" + config["model"]
+            "agent/" + args.agent.name
+            if args.agent
+            else config.get("transport", "chat") + "/" + config["model"]
         )
         if args.no_kit and args.editor:
             p.error("Built-in editors require the rendering kit")
