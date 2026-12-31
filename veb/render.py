@@ -29,17 +29,24 @@ def render(plan, folder=Path("/input")):
     brief = json.loads((folder / "brief.json").read_text())
     with wave.open(str(folder / "dialogue.wav")) as wav:
         source = array("h", wav.readframes(wav.getnframes()))
+    repair = plan.get("repair", {})
+    for name, lift in repair.get("lifts", {}).items():
+        media["rolls"][name]["lift"] = lift
     audio = array("h")
     cuts = []
     cues = []
     for i, (take, roll) in enumerate(plan["pairs"]):
         if i:
-            audio.extend([0] * (1200 * brief["gap"]))
-        cuts.append((len(audio) // 1200 + (brief["picture_shift"] if i else 0), roll))
+            transition = brief.get(
+                "transitions", [{"gap": brief["gap"], "shift": brief["picture_shift"]}] * 4
+            )[i - 1]
+            audio.extend([0] * (1200 * transition["gap"]))
+        cuts.append((len(audio) // 1200 + (transition["shift"] if i else 0), roll))
         for j, phrase in enumerate(media["takes"][take]):
             if j:
                 audio.extend([0] * 1200)
-            pcm = source[1200 * phrase["start"] : 1200 * phrase["end"]]
+            slip = repair.get("slips", {}).get(take, 0)
+            pcm = source[1200 * (phrase["start"] + slip) : 1200 * (phrase["end"] + slip)]
             start = len(audio) // 1200
             audio.extend(mix(pcm))
             cues.append((start, len(audio) // 1200, phrase["text"]))

@@ -1,4 +1,4 @@
-"""Three deterministic editors. Only bin.json and brief.json are visible."""
+"""Deterministic editors restricted to the public brief and media."""
 
 import itertools
 import json
@@ -64,7 +64,7 @@ def decide(mode, brief, media):
         audio = list(takes)[:5]
         video = list(rolls)[:5]
     else:
-        search = mode == "matching"
+        search = mode in {"matching", "signal"}
         audio = assign(notes, takes, search)
         targets = (
             [note + " " + takes[name] for note, name in zip(notes, audio)] if search else notes
@@ -80,5 +80,9 @@ if __name__ == "__main__":
         json.loads(Path("/input/brief.json").read_text()),
         json.loads(Path("/input/bin.json").read_text()),
     )
+    if sys.argv[1] == "signal" and "repair" in json.loads(Path("/input/brief.json").read_text()):
+        from recover import recover
+
+        plan["repair"] = recover(json.loads(Path("/input/bin.json").read_text()), Path("/input"))
     Path("plan.json").write_text(json.dumps(plan))
     render(plan)

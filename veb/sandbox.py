@@ -73,6 +73,8 @@ def execute(root, media, argv, timeout, agent=None, oracle=False, kit=True):
         args += ["--ro-bind", str(root / "answer.json"), "/answer.json"]
     if argv[0] == "baseline":
         args += ["--ro-bind", str(BASE / "baseline.py"), "/kit/baseline.py"]
+        if argv[1] == "signal":
+            args += ["--ro-bind", str(BASE / "recover.py"), "/kit/recover.py"]
         argv = ["python3", "/kit/baseline.py", argv[1]]
     # Keep logs outside the mount. RLIMIT_FSIZE applies to this file too.
     with tempfile.TemporaryFile() as log:

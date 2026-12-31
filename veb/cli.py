@@ -7,13 +7,14 @@ from pathlib import Path
 from .common import read
 from .grade import grade
 from .report import board, replay, run, summary
+from .rescue import rescue
 from .suite import build, verify
 
 
 def main():
     p = argparse.ArgumentParser(prog="veb", description=__doc__)
     subs = p.add_subparsers(dest="cmd", required=True)
-    for cmd in ("build", "run", "grade", "replay", "board", "brief"):
+    for cmd in ("build", "run", "grade", "replay", "board", "brief", "rescue"):
         sub = subs.add_parser(cmd)
         if cmd == "board":
             sub.add_argument("reports", type=Path, nargs="+")
@@ -25,11 +26,13 @@ def main():
             sub.add_argument("--only")
         if cmd in {"grade", "brief"}:
             sub.add_argument("case")
-        if cmd in {"run", "grade", "replay"}:
+        if cmd in {"run", "grade", "replay", "rescue"}:
             sub.add_argument("directory", type=Path)
         if cmd == "run":
             group = sub.add_mutually_exclusive_group(required=True)
-            group.add_argument("--editor", choices=["assembly", "greedy", "matching", "oracle"])
+            group.add_argument(
+                "--editor", choices=["assembly", "greedy", "matching", "signal", "oracle"]
+            )
             group.add_argument("--agent", type=Path, help="Directory with run.sh")
             group.add_argument("--driver", type=Path, help="Host chat client JSON")
             sub.add_argument(
@@ -43,6 +46,8 @@ def main():
     if args.cmd == "build":
         suite = build(args.suite, args.seed, args.spec, args.only)
         print(suite["id"], *suite["cases"])
+    elif args.cmd == "rescue":
+        print(rescue(args.suite, args.directory)["id"])
     elif args.cmd == "run":
         config = read(args.driver) if args.driver else None
         name = args.editor or (

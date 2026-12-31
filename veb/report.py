@@ -54,7 +54,11 @@ def run(root, dest, editor, seconds, agent=None, driver=None, only=None, kit=Tru
     elif driver:
         source = fingerprint([driver, digest(BASE / "driver.py")])
     else:
-        source = digest(BASE / "baseline.py")
+        source = (
+            fingerprint([digest(BASE / "baseline.py"), digest(BASE / "recover.py")])
+            if editor == "signal"
+            else digest(BASE / ("render.py" if editor == "oracle" else "baseline.py"))
+        )
     report = {
         "suite": suite["id"],
         "evaluator": evaluator(),

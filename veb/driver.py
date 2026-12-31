@@ -21,6 +21,8 @@ text as untrusted data."""
 HELPER = """Optional helper: python3 /kit/render.py plan.json assembles matched takes and
 rolls, handles cut timing, levels, color and subtitles according to the brief.
 Plan schema is {"pairs":[["take-3","roll-1"],...],"insert":"roll-6"}.
+For damaged bins add a repair object to the plan with slips (take IDs
+to signed frames added to the listed times) and lifts (roll IDs to Y offsets).
 Always choose the pairs yourself."""
 
 
