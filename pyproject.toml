@@ -1,0 +1,25 @@
+[project]
+name = "video-editing-bench"
+version = "0.1.0"
+description = "A counterfactual editing benchmark for short-form tech videos"
+requires-python = ">=3.12,<3.15"
+dependencies = ["numpy>=2.1,<3", "pillow>=11,<14", "av>=15,<20"]
+
+[project.scripts]
+veb = "veb.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["veb"]
+
+[tool.setuptools.package-data]
+veb = ["assets/*", "*.json"]
+
+[tool.ruff]
+line-length = 100
