@@ -150,7 +150,13 @@ override a failed gate.
 | 3,709 orderings from human sync ratings | 87.54% | Absolute delay 86.67% |
 | 2,160 implicit message-support comparisons | 85.74% | Duration 55.09%, overlap 85.72% |
 | 432 controlled defect comparisons | 100% | Edge loss 73.38%, equal sum 98.50% |
-| 192 unseen fault comparisons | 94.01% | Edge loss 69.53%, equal sum 94.01% |
+| 192 regression comparisons | 97.66% | Edge loss 69.53%, equal sum 97.66% |
+| 1,440 competing fault comparisons | 82.99% | Equal weights with human components 75.97%, checks 76.04% |
+
+On the original stress tests the learned weights tie unit weights when
+both keep the same human components. The [competing fault test](docs/MODEL.md#does-learning-the-edit-weights-change-anything)
+compares single problems with **different** two-fault combinations.
+The target is fewer injected defects. The comparisons reuse six stories.
 
 The visual head improves Brier score on human votes from .2471 to .2465
 relative to sharpness. Spatial-only features did better still. No human
@@ -163,6 +169,7 @@ new edit ballots are built in.
 ```sh
 uv run --frozen python -m training.panels
 uv run --frozen python -m training.joint
+uv run --frozen python -m training.contrast
 uv run --frozen veb compare results/clean/haiku results/clean/sonnet storage-b
 ```
 

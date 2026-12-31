@@ -248,6 +248,60 @@ The four-story guard is a computational minimum. It does not establish
 statistical power. For inference commission independent viewers, use
 balanced sides and multiple systems, and reserve fresh stories.
 
+## Complete-edit trade-offs
+
+The [registered study](../training/study.json) uses both client briefs on
+six public productions. It is separate from the comparison of editor runs
+above. The first 12 pairs have two prespecified, competing faults. A further
+six pairs were selected to disagree between the original reward and a
+version with all 12 editorial weights set to one. The six intentionally
+oversample disagreements and cannot estimate the natural frequency of such
+errors. Media hashes and pair membership were frozen before any ballots.
+Do not reselect the pairs under a later scorer.
+
+Run from the repository with the public seed-17 suite. Use a fresh packet
+directory for each viewer, with the same render pool. Only share the
+`review/` subdirectory. It contains anonymized video filenames, the notes
+and the synchronized caption track. Keep the key and render pool private.
+
+```sh
+uv run --frozen veb build runs/study
+uv run --frozen python -m training.tradeoffs runs/study private/pool private/viewer1
+uv run --frozen python -m training.tradeoffs runs/study private/pool private/viewer2
+uv run --frozen python -m training.ballots runs/study private/pool private/margins.json --design
+```
+
+Collect permission before publishing responses. A viewer watches both
+sides with audio, weighs the whole brief and selects A, B or a tie.
+The page waits for both playback-end events. It cannot prove attention
+or prevent seeking. For each rater, store the downloaded `votes.json`
+beside the packet’s `key.json`. Alternatively, if a viewer returns the
+displayed A/B/T code, use the second command with that packet alone.
+It prompts for the code, refuses to overwrite a ballot and fits the
+single-viewer pilot. Use the first command to pool the completed packets.
+
+```sh
+uv run --frozen python -m training.ballots runs/study private/pool private/pooled.json private/viewer1 private/viewer2
+uv run --frozen python -m training.ballots runs/study private/pool private/pilot.json private/viewer1 --record
+```
+
+The importer regrades the frozen MP4/SRT files. It checks the brief,
+displayed captions, movie hashes, packet mapping and vote count. It rejects
+reused packet IDs. Allocate exactly one packet to each independent viewer.
+The key binds the order to the packet. It does not authenticate identity.
+The report contains per-pair responses in canonical order. Treat them as
+private until publication is authorized.
+
+Each comparator gets its own nonnegative temperature fitted by log loss.
+Use a grid from 0 to 4 in .01 steps after dividing training margins by
+their root mean square. Hold out an entire production, both clients and
+all voters at once. The raw agreement metric scores exact ties as half.
+Report ties separately and condition preference estimates on a decisive
+vote. Report fixed and actively sampled comparisons separately. Preserve
+the pooled table only as an audit. A single viewer cannot establish
+inter-rater reliability. Use the full-fit scale only for comparisons on
+new productions with the same judge, through `veb compare --calibration`.
+
 ## Isolation boundary
 
 Bubblewrap isolates mount, network, user and PID namespaces. System binaries,

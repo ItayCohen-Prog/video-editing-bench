@@ -106,7 +106,9 @@ reward. This result cautions against a universal aesthetic score.
    beyond 18 code values RMS. Adjacent matches on a reel vote on its start
    position. Shots outside the intended material can appear as unknown.
 2. Locate the requested phrases by normalized waveform correlation. For
-   each phrase estimate displacement relative to the corresponding shot,
+   the first two phrases, multiply timing credit by squared waveform
+   correlation to measure clipped speech. For each phrase estimate
+   displacement relative to the corresponding shot,
    subtracting the requested J/L offset. A global retime should preserve
    relative sync. Missing takes lose retention and lock credit. Align cues
    one-to-one and measure text similarity, overlap against actual speech
@@ -144,22 +146,73 @@ holds out eight transformations entirely from fitting. Compare each added
 defect with and without a preexisting frozen shot. Count equal predictions
 as half. Ablations remove a contribution at inference without refitting.
 
-| Ordering accuracy | Familiar faults, 432 pairs | Unseen faults, 192 pairs |
+| Ordering accuracy | Familiar faults, 432 pairs | Stress test, 192 pairs |
 |---|---:|---:|
-| Full | 100% | 94.01% |
+| Full | 100% | 97.66% |
 | Edge loss only | 73.38% | 69.53% |
 | Matched frame fraction | 73.73% | 72.66% |
-| Equal sum of 12 edit features | 98.50% | 94.01% |
+| Equal sum of 12 edit features | 98.50% | 97.66% |
+| Unit edit weights with human contributions | 100% | 97.66% |
 | Remove learned edit residual | 79.17% | 75.78% |
-| Remove story | 98.38% | 94.01% |
-| Remove visual or sync individually | 100% | 94.01% |
+| Remove story | 98.38% | 97.66% |
+| Remove visual or sync individually | 100% | 97.66% |
 
-On the harder set, clipped opening speech achieved 70.83% and a rotated
-cutaway 81.25%. Dissolves, repeated frames, delayed later cues, typos, late
-speech drift and shortened tails all scored 100%. The model beats several
-simple baselines but shows no advantage over the equal sum on the challenge.
-The small, highly structured suite cannot establish creative editing skill.
-Use a new topic and footage for the next comparison.
+The original challenge result was 94.01%. Inspection revealed that arrival
+time alone missed 14 instances of partial opening silence. The revised hook
+measure catches them. This is a regression test after that change. The
+remaining nine ties have byte-identical MP4 and SRT files. In those cases,
+rotating an already frozen cutaway changed nothing. We retain the ties
+for comparability. There are **zero competing directions** among the 12
+edit measurements on that challenge. Both tables show defect sensitivity,
+with no ranking advantage over replacing learned weights with ones
+while retaining the human contributions.
+
+### Does learning the edit weights change anything?
+
+For each of the 12 held-out briefs, compare each single fault to every
+two-fault combination that excludes that fault. This is an exhaustive
+cross-comparison of the familiar stress-test exports. It tests whether the
+ranker identifies the export with **fewer injected faults**. For example,
+a wrong insert can compete with a misplaced cut plus delayed subtitles.
+An editor may reasonably prefer the two smaller mistakes. No viewer votes
+are inferred. All weights were fitted on other productions with nested
+faults only. The comparisons here have no fault in common. The test is
+exploratory and reuses the public stories.
+
+| [Orderings recovered](../training/contrast.json) | All 1,440 | 1,217 with conflicting edit evidence |
+|---|---:|---:|
+| Learned utility | **82.99%** | **79.87%** |
+| Mean edit weight on every feature, same human components | 76.46% | 72.15% |
+| Unit edit weights, same human components | 75.97% | 71.73% |
+| Sum of the 12 measurements only | 74.10% | 69.35% |
+| Human components alone | 69.17% | 65.98% |
+| Deterministic checks alone, 78 points | 76.04% | 72.88% |
+| Edge loss | 72.15% | 68.04% |
+
+A conflict requires at least one positive and one negative feature
+difference. Giving every feature the fitted mean weight preserves the
+total coefficient mass. The gain over this comparator is 6.53 percentage
+points with a paired 95% bootstrap interval of 5.56 to 7.50 points.
+Resample the **six stories** 5,000 times, keeping both briefs and every
+comparison of shared clips together. That small number of groups limits
+generalization. The [export hashes and check scores](../training/checks.json)
+allow auditing which films were reused. The verifier never supplies a
+learning target or feature.
+
+### Human validation of the complete reward
+
+[Study design](../training/study.json) · [Unlabelled estimates](../training/margins.json) · [Collection procedure](PROTOCOL.md#complete-edit-trade-offs)
+
+Complete edits raise a different question. Would a viewer accept
+slightly late captions to avoid losing part of the narration? The
+frozen viewer study covers six sources with competing edits and balanced,
+blinded playback. All 18 pairs have opposing edit signals. The fitted and
+unit-weight models with the same human components disagree on seven.
+No completed ballots are included. The fitted human
+components target distinct tasks. Until complete-edit ballots exist the
+combined utility is **uncalibrated for viewer choices**. An experimental
+calibration must report its sample size, conditional agreement, probability
+error, uncertainty and independent rater agreement when available.
 
 ## Reproduce
 
@@ -170,6 +223,7 @@ these commands regenerate metrics and weights from the checked-in vectors.
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 uv run --frozen python -m training.panels
 uv run --frozen python -m training.joint
+uv run --frozen python -m training.contrast
 uv run --frozen python -m pytest -q tests/test_reward.py
 ```
 
@@ -186,6 +240,7 @@ uv run --with duckdb python -m training.annotations runs/data
 uv run python -m training.adverts runs/data training/adverts.json
 uv run veb build runs/test-source
 uv run --with espeakng-loader==0.2.4 python -m training.lab runs/lab runs/test-source
+uv run python -m training.contrast --measure runs/test-source runs/lab/exports/test
 ```
 
 Run the two offline fits again. See [licenses](SOURCES.md) before using

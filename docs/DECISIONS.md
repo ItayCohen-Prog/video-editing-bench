@@ -164,3 +164,31 @@ experiment reuses the held-out productions and is exploratory. No tuning
 on either stress test. Keep strict delivery gates primary. The twenty-point
 weight and the display anchor are benchmark choices. Blind ballots enable a
 separate fit on complete delivered cuts when human viewers participate.
+
+## 11. Challenge the strongest trivial alternative
+
+An independent review found that unit weights with the three frozen human
+components replicated both intervention results. The original tests mostly
+add errors to a single cut. They barely exercise trade-offs. Record that
+negative control, preserve all nine byte-identical challenge cases, and
+make the opening speech detector sensitive to partial loss. The latter
+change followed inspection of the 94.01% result. The revised 97.66% is
+therefore a regression measurement. It supersedes the earlier decision to
+leave this particular test untouched. No held-out vectors entered fitting.
+
+Compare every non-overlapping single and double fault on the held-out
+stories. Include the raw feature sum, unit and magnitude-matched weights
+with human components, the original sharpness statistic and the independent
+78-point checklist. Count distinct interventions as a transparent target
+for this experiment alone. Individual interventions can differ greatly
+in impact. Models cannot earn a viewer-preference claim from this test.
+
+[TimelineBench's viewer study](https://timelinebench.tensortest.com/docs/human-study)
+compares whole cuts with audio, while its [paper](https://timelinebench.tensortest.com/paper/timeline-bench.pdf)
+warns about transferring validation at the agent level to individual
+judgments. Use whole-cut A/B ballots and hold out both commissions from a
+production during calibration. The two Claude policies rarely submitted
+different playable exports on the same case. Freeze a separate stimulus
+panel with competing defects. Separate fixed comparisons from cases selected
+for disagreement. Publish a hash inventory before unblinding. Avoid claiming
+inter-rater reliability from a single participant. Use only consented votes.
