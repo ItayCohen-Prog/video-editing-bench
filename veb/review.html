@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Cut review</title>
+<style>
+body{font:16px/1.45 system-ui;background:#101522;color:#ebeff9;margin:0 auto;padding:24px;max-width:880px}
+header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{color:#99e9da;font-weight:700;letter-spacing:2px}
+section{margin:16px 0;justify-content:center}
+article{position:relative;text-align:center;width:42%}
+video{background:#05070b;width:100%;max-height:48vh;display:block}
+output{position:absolute;bottom:22%;left:4%;width:92%;color:white;font-weight:bold;text-shadow:1px 2px 3px black;background:#080b11bd}
+output:empty{display:none}pre{white-space:pre-wrap;font:inherit}
+button{padding:10px 16px;background:#99e9da;color:#0e1521;border:0;border-radius:5px;font:inherit;font-weight:650;cursor:pointer}
+button:disabled{opacity:.4}#back{background:#cbd2df}footer{flex-wrap:wrap;justify-content:center}
+</style>
+<header>BLIND REVIEW <span id="counter"></span></header>
+<h2 id="topic"></h2><p id="notes"></p>
+<details><summary>Production requirements</summary><pre id="detail"></pre></details>
+<section>
+<article>A<video controls playsinline></video><output></output></article>
+<article>B<video controls playsinline></video><output></output></article>
+</section>
+<p>Watch both cuts with sound. Which would you deliver for this brief? Weigh clarity, timing, legibility and sound. Use a tie when neither has a clear advantage.</p>
+<footer><button id="back">Back</button><button data-v="A">A</button><button data-v="tie">Tie</button><button data-v="B">B</button><button id="save" disabled>Save votes</button></footer>
+<p><small>Public suite screen recordings adapted from Nikolai Safonov, Mikhail Rakhmanov and Dmitriy Vatolin, <a style="color:inherit" href="https://huggingface.co/datasets/nickossaf/Screen-Content-Video">Screen Content Video Dataset</a> under <a style="color:inherit" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</small></p>
+<script>
+const {tasks,token}=/*PAYLOAD*/;
+const $=id=>document.getElementById(id), videos=[...document.querySelectorAll('video')];
+let index=0, votes=[];
+function show(){
+ const {brief,clips}=tasks[index];
+ $('counter').textContent=(index+1)+' / '+tasks.length;
+ $('topic').textContent=brief.topic;
+ $('notes').textContent=brief.notes.join(' → ');
+ $('detail').textContent=brief.delivery+'\n'+(brief.repair||'')+'\n'+JSON.stringify({gap:brief.gap,picture_shift:brief.picture_shift,transitions:brief.transitions,cutaway:brief.cutaway},null,2);
+ videos.forEach((v,j)=>{
+  const {movie,cues}=clips[j];
+  v.src=movie;v.nextElementSibling.textContent='';
+  v.onplay=()=>videos[1-j].pause();
+  v.ontimeupdate=()=>{const t=v.currentTime*1000; v.nextElementSibling.textContent=cues.find(([a,b])=>a<=t&&t<b)?.[2]||''};
+ });
+ $('back').disabled=index===0;
+ document.querySelectorAll('[data-v]').forEach(b=>b.style.outline=votes[index]===b.dataset.v?'3px solid white':'none');
+ $('save').disabled=votes.length!==tasks.length;
+}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{votes[index]=b.dataset.v;index=Math.min(index+1,tasks.length-1);show()});
+$('back').onclick=()=>{index--;show()};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({token,votes})],{type:'application/json'}));a.download='votes.json';a.click()};
+show();
+</script></html>

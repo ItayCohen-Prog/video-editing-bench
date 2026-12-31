@@ -97,3 +97,31 @@ def test_chat_shell_roundtrip(suite, tmp_path, monkeypatch):
     )
     assert trial["status"] == "ok" and trial["cost_usd"] == pytest.approx(0.00018)
     assert trial["usage"]["served"] == ["stub"]
+
+
+def test_blind_packet_scoring_with_fixture_votes(suite, oracle, tmp_path):
+    from pathlib import Path
+
+    from veb.common import write
+    from veb.study import agreement, packet
+
+    other = tmp_path / "external"
+    report = run(suite, other, "external", 40, agent=Path("examples/shell"))
+    assert all(t["status"] == "ok" and len(t["artifacts"]) == 2 for t in report["trials"].values())
+    packets = []
+    for seed in range(2):
+        dest = tmp_path / f"rater-{seed}"
+        packets.append(dest)
+        assert packet(suite, oracle, other, dest, seed) == 2
+        assert not (dest / "review/key.json").exists()
+        html = (dest / "review/index.html").read_text()
+        assert "/*PAYLOAD*/" not in html and "oracle" not in html
+        key = read(dest / "key.json")
+        votes = ["AB"[item["order"].index(0)] for item in key["mapping"].values()]
+        write(dest / "votes.json", {"token": key["token"], "votes": votes})
+    result = agreement(packets)
+    assert result["decisive_comparisons"] == 4
+    assert result["score_agreement"] == result["pairwise_rater_agreement_including_ties"] == 1
+    write(dest / "votes.json", {"token": "wrong", "votes": []})
+    with pytest.raises(ValueError, match="mismatch"):
+        agreement(packets)

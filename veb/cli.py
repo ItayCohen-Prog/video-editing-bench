@@ -8,12 +8,17 @@ from .common import read
 from .grade import grade
 from .report import board, replay, run, summary
 from .rescue import rescue
+from .study import agreement, packet
 from .suite import build, verify
 
 
 def main():
     p = argparse.ArgumentParser(prog="veb", description=__doc__)
     subs = p.add_subparsers(dest="cmd", required=True)
+    study = subs.add_parser("study")
+    for name in ("suite", "first", "second", "destination"):
+        study.add_argument(name, type=Path)
+    subs.add_parser("agreement").add_argument("folders", type=Path, nargs="+")
     for cmd in ("build", "run", "grade", "replay", "board", "brief", "rescue"):
         sub = subs.add_parser(cmd)
         if cmd == "board":
@@ -43,7 +48,11 @@ def main():
             sub.add_argument("--seconds", type=int, default=90)
             sub.add_argument("--only")
     args = p.parse_args()
-    if args.cmd == "build":
+    if args.cmd == "study":
+        print("Review pairs", packet(args.suite, args.first, args.second, args.destination))
+    elif args.cmd == "agreement":
+        print(json.dumps(agreement(args.folders), indent=2))
+    elif args.cmd == "build":
         suite = build(args.suite, args.seed, args.spec, args.only)
         print(suite["id"], *suite["cases"])
     elif args.cmd == "rescue":

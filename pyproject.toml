@@ -19,7 +19,7 @@ build-backend = "setuptools.build_meta"
 packages = ["veb"]
 
 [tool.setuptools.package-data]
-veb = ["assets/*", "*.json"]
+veb = ["assets/*", "*.json", "review.html"]
 
 [tool.ruff]
 line-length = 100
