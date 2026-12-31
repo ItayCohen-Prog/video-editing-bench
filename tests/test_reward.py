@@ -106,3 +106,21 @@ def test_returned_ballots_by_story(tmp_path):
     assert result["out_of_fold"]["log_loss"] < result["uncalibrated"]["log_loss"]
     with pytest.raises(ValueError):
         ballot_calibration([*folders, folders[0]])
+
+
+def test_disjoint_fault_contrasts_and_matched_norm_ablation():
+    from training import contrast
+
+    table = read(joint.ROOT / "test.json")
+    for submissions in table.values():
+        pairs = list(contrast.comparisons(submissions))
+        assert len(set(pairs)) == 120
+        assert all(single not in double.split("+") and "+" in double for single, double in pairs)
+    stats = contrast.evaluate(table, read(joint.ROOT / "checks.json"), read(BASE / "reward.json"))
+    assert stats == read(joint.ROOT / "contrast.json")
+    assert stats["all"]["pairs"] == 1440
+    assert stats["conflicts"]["pairs"] > 1200
+    for subset in stats.values():
+        models = subset["models"]
+        for comparator in ("unit_sum", "unit_residual", "matched_norm", "edge_loss", "checks"):
+            assert models["learned"]["agreement"] > models[comparator]["agreement"]
