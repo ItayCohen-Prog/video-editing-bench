@@ -196,11 +196,37 @@ def intervene(tl, ref, faults, seed):
             if a[0] >= t:
                 a[0] += n
                 a[1] += n
+    if "dissolve" in faults:
+        t = cuts[0]
+        for j in range(4):
+            y[t + j] = (
+                (5 - j) * ref[t - 1].astype(float) / 6 + (j + 1) * ref[t + j].astype(float) / 6
+            ).astype(np.uint8)
+    if "roll_slip" in faults:
+        t = tl.insert.start
+        y[t : t + len(tl.insert)] = y[t + 2 : t + len(tl.insert)] + y[t : t + 2]
+    if "jump_back" in faults:
+        t = tl.cues[7].start
+        y[t : t + 5] = y[t - 5 : t]
+    if "truncated" in faults:
+        audio[: 4 * SPF] = 0
+    if "voice_drift" in faults:
+        t = tl.cues[6].start * SPF
+        audio[t:] = np.roll(audio[t:], SPF * 2)
+    if "sub_drift" in faults:
+        for row in rows[4:]:
+            row[0] += 2
+            row[1] += 2
+    if "typo" in faults:
+        rows[8][2] = rows[8][2][:-1] + "x"
+    if "tail_trim" in faults:
+        del y[-3:]
+        audio = audio[: -3 * SPF]
     return y, audio, rows
 
 
 def experiment(args):
-    root, dest, name, case = args
+    root, dest, name, case, challenge = args
     tl = expected(root / case["story"], case)
     refs = reference(root / case["story"], tl)
     dest.mkdir(parents=True)
@@ -221,6 +247,18 @@ def experiment(args):
     variants = (
         [()] + [(k,) for k in labels] + list(zip(labels, labels[5:] + labels[:5], strict=True))
     )
+    if challenge:
+        unseen = [
+            "dissolve",
+            "roll_slip",
+            "jump_back",
+            "truncated",
+            "voice_drift",
+            "sub_drift",
+            "typo",
+            "tail_trim",
+        ]
+        variants = [(), ("hold",)] + [(k,) for k in unseen] + [("hold", k) for k in unseen]
     rows = {}
     for faults in variants:
         tag = "+".join(faults) or "control"
@@ -241,9 +279,10 @@ def experiment(args):
     return name, rows
 
 
-def generate(root, dest):
+def generate(root, dest, challenge=False):
     todo = [
-        (root, dest / name, name, case) for name, case in read(root / "suite.json")["cases"].items()
+        (root, dest / name, name, case, challenge)
+        for name, case in read(root / "suite.json")["cases"].items()
     ]
     with ProcessPoolExecutor(max_workers=3) as pool:
         return dict(pool.map(experiment, todo))
@@ -260,3 +299,7 @@ if __name__ == "__main__":
             Path(__file__).parent / f"{split}.json",
             generate(source, args.cache / "exports" / split),
         )
+    write(
+        Path(__file__).parent / "challenge.json",
+        generate(args.test, args.cache / "exports/challenge", True),
+    )
