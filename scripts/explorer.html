@@ -37,7 +37,7 @@ h3{font-size:18px;margin:0 0 4px}.bar{display:grid;align-items:center;grid-templ
 const data=/*DATA*/;
 const node=(kind,text,cls)=>{let el=document.createElement(kind); if(text!=null)el.textContent=text;if(cls)el.className=cls;return el};
 const el=id=>document.getElementById(id);
-let track="clean", chosen="profile-a";
+let track="clean", chosen="storage-b";
 for(const name of Object.keys(data.clean[0].cases))el("case").add(new Option(name,name));
 el("case").onchange=e=>{chosen=e.target.value;render()};
 for(const tab of ["clean","rescue"])el(tab).onclick=()=>{track=tab;render()};
