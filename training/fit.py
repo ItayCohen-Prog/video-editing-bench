@@ -112,6 +112,9 @@ def evaluate(test, model):
         "agreement": float(wins.mean()),
         "ci95": interval(wins, ids),
         "mae_agreement": float(correct(mae).mean()),
+        "single_feature_agreement": {
+            name: float(correct(x[:, i]).mean()) for i, name in enumerate(FEATURES)
+        },
         "lift_vs_mae_ci95": interval(wins - correct(mae), ids),
         "constant_agreement": 0.5,
         "brier": float(np.mean(sigmoid(-logits) ** 2)),

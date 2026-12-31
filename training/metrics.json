@@ -174,6 +174,18 @@
         "predicted": 0.9773460737031066
       }
     ],
+    "single_feature_agreement": {
+      "bad_pixels": 0.7411477411477412,
+      "coarse_error": 0.6666666666666666,
+      "detail_error": 0.6953601953601953,
+      "edge_gain": 0.5506715506715507,
+      "edge_loss": 0.8388278388278388,
+      "gradient_error": 0.6422466422466423,
+      "mae": 0.6721611721611722,
+      "rmse": 0.6471306471306472,
+      "tail_rmse": 0.6013431013431013,
+      "temporal_error": 0.6398046398046398
+    },
     "sources": 18,
     "ties_omitted": 0,
     "uncalibrated_brier": 0.12482344176093069
