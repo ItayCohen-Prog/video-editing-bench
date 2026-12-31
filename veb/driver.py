@@ -56,6 +56,7 @@ def claude(config, messages, timeout):
             env=env,
             cwd=cwd,
             text=True,
+            check=False,
             capture_output=True,
             timeout=timeout,
         )
@@ -130,7 +131,7 @@ def converse(config, root, media, deadline, kit=True):
     cli = config.get("transport") == "claude"
     if cli:
         auth = subprocess.run(
-            ["claude", "auth", "status"], capture_output=True, text=True, timeout=10
+            ["claude", "auth", "status"], check=False, capture_output=True, text=True, timeout=10
         )
         if auth.returncode or json.loads(auth.stdout).get("authMethod") != "claude.ai":
             raise InfrastructureError("Sign in with a Claude subscription")
