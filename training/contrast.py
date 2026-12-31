@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from training.joint import ROOT
+from training.joint import ROOT, pairs
 from veb.common import BASE, digest, read, write
 from veb.grade import WEIGHTS, grade
 from veb.reward import contributions
@@ -73,10 +73,50 @@ def summarize(observations):
     return {"pairs": int(n.sum()), "models": report}
 
 
+class Neighbors:
+    """Predict local development win rate without using case IDs or fault names."""
+
+    def __init__(self, training):
+        rows = [v for table in training.values() for v in table.values()]
+        # pairs() returns references to the same dictionaries. Keep identical vectors
+        # as distinct examples, since even identical outputs may have different labels.
+        index = {id(row): i for i, row in enumerate(rows)}
+        tally = np.zeros((len(rows), 2))
+        for _, _, winner, loser in pairs(training):
+            tally[index[id(winner)], 0] += 1
+            tally[index[id(loser)], 1] += 1
+        self.points = np.array([v["edit"] for v in rows])
+        self.rates = tally[:, 0] / tally.sum(1)
+        self.std = np.maximum(self.points.std(0), 1e-7)
+
+    def __call__(self, vector):
+        distance = np.sum((self.points - vector) ** 2, axis=1)
+        order = np.argsort(distance, kind="stable")[:3]
+        return {"knn1": self.rates[order[0]], "knn3": self.rates[order].mean()}
+
+
+def sensitivity(challenge, neighbors):
+    scores = defaultdict(list)
+    for _, fault, left, right in pairs(challenge):
+        if fault == "hold":
+            continue
+        a, b = neighbors(left["edit"]), neighbors(right["edit"])
+        for k, v in a.items():
+            scores[k].append(0.5 if v == b[k] else float(v > b[k]))
+    return {k: float(np.mean(x)) for k, x in scores.items()}
+
+
 def evaluate(rows, checks, model):
+    train = read(ROOT / "development.json")
+    if {n.rsplit("-", 1)[0] for n in rows} & {n.rsplit("-", 1)[0] for n in train}:
+        raise ValueError("Training source overlaps evaluation")
+    neighbors = Neighbors(train)
+    normalized = 1 / neighbors.std
+    normalized *= sum(model["edit"]["coefficients"]) / normalized.sum()
     all_pairs, conflicts = defaultdict(list), defaultdict(list)
     for name, table in rows.items():
         source = name.rsplit("-", 1)[0]
+        estimates = {k: neighbors(row["edit"]) for k, row in table.items()}
         for a, b in comparisons(table):
             u, v = checks[name][a], checks[name][b]
             if u["media"] == v["media"]:
@@ -90,6 +130,8 @@ def evaluate(rows, checks, model):
                 "unit_residual": outside + dx.sum(),
                 "matched_norm": outside + dx.sum() * np.mean(model["edit"]["coefficients"]),
                 "unit_sum": dx.sum(),
+                "standardized": outside + normalized @ dx,
+                **{k: x - estimates[b][k] for k, x in estimates[a].items()},
                 "no_residual": outside,
                 "checks": u["checks"] - v["checks"],
                 "edge_loss": right["edge"] - left["edge"],
@@ -111,3 +153,10 @@ if __name__ == "__main__":
         ROOT / "contrast.json",
         evaluate(read(ROOT / "test.json"), read(ROOT / "checks.json"), read(BASE / "reward.json")),
     )
+
+    reserve = read(ROOT / "transfer.json")
+    results = evaluate(reserve, reserve, read(BASE / "reward.json"))
+    results["challenge"] = sensitivity(
+        read(ROOT / "challenge.json"), Neighbors(read(ROOT / "development.json"))
+    )
+    write(ROOT / "generalization.json", results)

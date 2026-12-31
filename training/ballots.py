@@ -7,8 +7,9 @@ from pathlib import Path
 
 import numpy as np
 
-from training.contrast import deterministic
-from veb.common import digest, fingerprint, read, write
+from training.contrast import Neighbors, deterministic
+from training.joint import ROOT
+from veb.common import BASE, digest, fingerprint, read, write
 from veb.grade import grade
 from veb.ranking import sigmoid, stats
 from veb.report import evaluator
@@ -17,7 +18,11 @@ from veb.sound import parse_srt
 from veb.suite import verify
 
 
-def margins(left, right):
+def margins(left, right, neighbors=None):
+    if neighbors is None:
+        neighbors = Neighbors(read(ROOT / "development.json"))
+    mean_weight = np.mean(read(BASE / "reward.json")["edit"]["coefficients"])
+
     def values(row):
         features = row["reward"]["measurements"]
         parts = judge(features)["contributions"]
@@ -28,6 +33,8 @@ def margins(left, right):
             "learned": sum(parts.values()),
             "unit_residual": others + equal,
             "unit_sum": equal,
+            "matched_norm": others + equal * mean_weight,
+            **neighbors(features["edit"]),
             "checks": checks / 78,
             "fidelity": row["components"]["fidelity"],
         }
@@ -38,6 +45,7 @@ def margins(left, right):
 
 def registry(design):
     result = {}
+    neighbors = Neighbors(read(ROOT / "development.json"))
     for name, pair in design["pairs"].items():
         clips = [design["clips"][uid] for uid in pair["ids"]]
         left, right = [c["grade"] for c in clips]
@@ -51,7 +59,7 @@ def registry(design):
             "ids": pair["ids"],
             "media": [[c["video"], c["captions"]] for c in clips],
             "conflict": bool(d.min() < 0 < d.max()),
-            "margins": margins(left, right),
+            "margins": margins(left, right, neighbors),
         }
     return result
 
