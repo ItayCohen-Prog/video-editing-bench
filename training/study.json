@@ -1,0 +1,313 @@
+{
+  "media": {
+    "inference-a_half_cues": [
+      "0bc995be4f46d0729c1538ae138a12fb8d83c10d7633210c6b6dbdceb79aa6e7",
+      "6142c738b2864427763840a35fd46e528dd1872c312f656a0b01467a897e9f6d"
+    ],
+    "inference-a_rush": [
+      "0bc995be4f46d0729c1538ae138a12fb8d83c10d7633210c6b6dbdceb79aa6e7",
+      "9174c217e1673996293700736ad7c54cb3002a560acb7dcb6a390b097f5094d5"
+    ],
+    "inference-a_sequence": [
+      "12937c20de632813d368144a8316d10f70225a7ccaa56a66a80a857a53d95873",
+      "8e04857f60e8a8ed6530ef407774bea7dfa951c55ccd4384df19e8332baa6ddd"
+    ],
+    "inference-a_wrong_open": [
+      "59fc29f82fd7fbf81facd9e208b38b464eb1e26ac5b8d2cbb83027d8b206a9b8",
+      "8e04857f60e8a8ed6530ef407774bea7dfa951c55ccd4384df19e8332baa6ddd"
+    ],
+    "inference-b_splice": [
+      "9ba663dc3a7974b7cf4b04dc97163b72b51ee26dfe4ad0b78daec1231a3e7e09",
+      "0fea24c3e5b906b165208c29e724fdd10945ab72246ede219581e9b0c652e32d"
+    ],
+    "inference-b_sub_delay": [
+      "345b44fdc0ea3a89b98aa30c324b4065c857551ce62386c9a0bb69cd4fe3c6c0",
+      "06a4bda34953a2bf96f9b844a15bc081ec203ba1cc20f803b7790772ad6fd717"
+    ],
+    "mesh-a_omit": [
+      "782f3c82080bddf8ead929aa0a19a5f46b91c88a6098fdeacc0c8f2119972880",
+      "32442df0b1330be3d0c55c8f0215f3bd642167e0ce323f137b368fc53ce5c812"
+    ],
+    "mesh-a_sequence": [
+      "c6750930a70e875640c34de3eed443dd4fa0ee33aa830b842eb79fa5dea8fe7e",
+      "78e491b314f91a07eb39c7385f5d546d03a11c2706a40cea0b24b6147850fb30"
+    ],
+    "mesh-b_choppy": [
+      "13972ed1f267781418460733b91b7b62b2585cb7e8b0beb178825e565a384a04",
+      "83ce4d496cec93891eb705f097b15bb035f19e861aef620eb3c53cbd9efc88aa"
+    ],
+    "mesh-b_pause": [
+      "5ecfff15b0d290a02a2e6cf623e09d17885c09563d9891204c1a972ba20e67aa",
+      "442576319cef5b963667c3fea29916f116019c37f761ef68e0514cf6677e6732"
+    ],
+    "mesh-b_sub_delay": [
+      "6b392857023f1cb9920b8c8a76912342ab24a1e0780269f86ffd88f11afdf572",
+      "044b16ce502314cd2f3b3e9f3359bad21ea2bff4a04cd4f1d65f47bd15c8cbb8"
+    ],
+    "mesh-b_wrong_open": [
+      "321a23d6e49ead6a90fa71ce290b677b6ca552eab8e36c03c8722ed2e4ece376",
+      "83ce4d496cec93891eb705f097b15bb035f19e861aef620eb3c53cbd9efc88aa"
+    ],
+    "profile-a_omit": [
+      "93561a3ee502e029c5bdd5e813f723fb557bd92d6589ed0b14b785657e30e237",
+      "38b36688f49490e2854e87481d791dbe81cfae1ac05f98c8fb6d66efa16b18e2"
+    ],
+    "profile-a_opener": [
+      "ad09bf45b40a4cf1f680c7ba1af120f85579a33b0236b28e1118d161639e9c08",
+      "717c79ff8369bb25b2410daf917baad15a8c2c9e38cec6080e65e4b6eed22d0f"
+    ],
+    "profile-a_word": [
+      "93561a3ee502e029c5bdd5e813f723fb557bd92d6589ed0b14b785657e30e237",
+      "38c7efdf34aa323feca86092de579859148f46daa888781d93dbf822e9b5d3ca"
+    ],
+    "profile-a_wrong_open": [
+      "06be81807a196b010b9980f01ada24f7ba4d51e7e7a3674af0bc2bdb70e86caf",
+      "717c79ff8369bb25b2410daf917baad15a8c2c9e38cec6080e65e4b6eed22d0f"
+    ],
+    "profile-b_pause": [
+      "b6bb36f9a4b260f395ac925c0e1e257c4dbf974fda423892d89dde313f1f7ad9",
+      "f7e0193ef55b6fc2d900bf3ae75843e27f4f572d168db40db721e91f2d091cb8"
+    ],
+    "profile-b_rush": [
+      "b5883386140279fd326ba3868c2fb3ced9dd07ec8ffce26c9d47d2289afa001e",
+      "4599e33ce831a7d6c8a64d39bff93e6d45f019fdd4fe4abec6ae559a0a2cb649"
+    ],
+    "routing-a_splice": [
+      "881d0926cf4b31bd65bdf450edfd774fe5fe4eb709f51d43a83ba40fbc3ed5ae",
+      "956b19caad5d21ceb05bd592660788ceba49482bd9d236ea5174952858a581f1"
+    ],
+    "routing-a_word": [
+      "27ed27427657e0062f706ab0bb48405a2c69bf73f4bd06ab74f7151fa9e08c52",
+      "c8ee37bde95fc00689eb0510e5ab3c570b0b5d0f91f97ad1be82da07a736a5a1"
+    ],
+    "routing-b_choppy": [
+      "2711a6fc985c5cddc1f32e9bb5181805e403546655f39ce126f056e4db2fc716",
+      "9ec9c47a2c94c023f3c77e0f0388ca0b0333e47ad079e420bb711e399323d7d7"
+    ],
+    "routing-b_insert": [
+      "f49b20fed28cad458c3c8e7c805b289c464e7cee40df934fb89608a0041ece3a",
+      "9ec9c47a2c94c023f3c77e0f0388ca0b0333e47ad079e420bb711e399323d7d7"
+    ],
+    "routing-b_silence": [
+      "d3aa512b9e32e1d7edaa302b22e5cd65e43a256d0017be8d9f29936defb8e007",
+      "9ec9c47a2c94c023f3c77e0f0388ca0b0333e47ad079e420bb711e399323d7d7"
+    ],
+    "routing-b_wrong_open": [
+      "c009b75d2eae641a04c405745415fc2b3450c5629264f26c2a0f60ef8f10938e",
+      "9ec9c47a2c94c023f3c77e0f0388ca0b0333e47ad079e420bb711e399323d7d7"
+    ],
+    "storage-a_choppy": [
+      "d845fe73369bea9edf6ef1691349366ff824064f8f33f094255b2a8bb74bfc37",
+      "6955cd7630f825b44a1b7eeb1c00f7890a190f855da6fb8096db9df9485e1cae"
+    ],
+    "storage-a_hold": [
+      "3e872ab644d5338db898edfb950cc6adf7826c576d7b26ffdbfe9aad9fbf2398",
+      "6955cd7630f825b44a1b7eeb1c00f7890a190f855da6fb8096db9df9485e1cae"
+    ],
+    "storage-a_opener": [
+      "7baff05be0e3901c5f0ede2877233173623da48edbc0d47d0fc6a52ba0ec5210",
+      "6955cd7630f825b44a1b7eeb1c00f7890a190f855da6fb8096db9df9485e1cae"
+    ],
+    "storage-a_sub_delay": [
+      "9bbf72d574580f8503ea839bd96fef0c67392efb1886bbfbe1a08f7058ad483b",
+      "498c1b6be25199a701420a25f34ee9633bed878ee83d7e700481a8ccb95d0474"
+    ],
+    "storage-b_delay": [
+      "8fef7996d8a7ca17f9ef395e6ee6d9a5ce21251fc7f16c6c14a599516c622d64",
+      "615295a79db57908965cba29e0e0f8befbfb5165eb486968dff603dab32b1e02"
+    ],
+    "storage-b_opener": [
+      "95f406c8438a1cb8fdf690a0eb33202cc2d1fe9badbc67f066f7d085af8e343b",
+      "615295a79db57908965cba29e0e0f8befbfb5165eb486968dff603dab32b1e02"
+    ],
+    "sync-a_hold": [
+      "8cb608296f6a98a1c1bfef0486449795eb6be2ca03ae5539b316b3d2b0ce32f1",
+      "5e93212e875848a42a796640c24623c618726050c37f82540cc8d8c815d862f6"
+    ],
+    "sync-a_silence": [
+      "13893ac0b34efc58fe06da6bede7758554bbe660fec0453f3646a5f01bb550e8",
+      "5e93212e875848a42a796640c24623c618726050c37f82540cc8d8c815d862f6"
+    ],
+    "sync-b_choppy": [
+      "e85e2ac0dd0c91ca30913b3136667f7018299487469ec3f815885a879cac2442",
+      "3fcf1a8dd6a2f6d6b15d6b4bb735abed44c7429d3943feb0f76d2f2731aa370d"
+    ],
+    "sync-b_delay": [
+      "72d3f87f138333da7db2224250ab06e9441e7ec812aa3a26f831de446c857b96",
+      "3fcf1a8dd6a2f6d6b15d6b4bb735abed44c7429d3943feb0f76d2f2731aa370d"
+    ],
+    "sync-b_omit": [
+      "88c1b22ab5246afd4288d0b1288b18e42f63ae8c837d28022b56a9738abe5c37",
+      "7e54002284362a6e4b2a69d45bf4427102a0ed14d6307afd1b0957a0ec121042"
+    ],
+    "sync-b_wrong_open": [
+      "c2c81d932c5ff403d8dd0f1a6c3d353a50c08b33013aa55aea413d07701edc57",
+      "3fcf1a8dd6a2f6d6b15d6b4bb735abed44c7429d3943feb0f76d2f2731aa370d"
+    ]
+  },
+  "pairs": {
+    "pair-01": {
+      "case": "inference-a",
+      "ids": [
+        "inference-a_rush",
+        "inference-a_sequence"
+      ],
+      "story": "inference",
+      "stratum": "fixed"
+    },
+    "pair-02": {
+      "case": "mesh-b",
+      "ids": [
+        "mesh-b_pause",
+        "mesh-b_sub_delay"
+      ],
+      "story": "mesh",
+      "stratum": "fixed"
+    },
+    "pair-03": {
+      "case": "profile-a",
+      "ids": [
+        "profile-a_opener",
+        "profile-a_word"
+      ],
+      "story": "profile",
+      "stratum": "fixed"
+    },
+    "pair-04": {
+      "case": "routing-b",
+      "ids": [
+        "routing-b_insert",
+        "routing-b_silence"
+      ],
+      "story": "routing",
+      "stratum": "fixed"
+    },
+    "pair-05": {
+      "case": "storage-a",
+      "ids": [
+        "storage-a_hold",
+        "storage-a_sub_delay"
+      ],
+      "story": "storage",
+      "stratum": "fixed"
+    },
+    "pair-06": {
+      "case": "sync-b",
+      "ids": [
+        "sync-b_delay",
+        "sync-b_omit"
+      ],
+      "story": "sync",
+      "stratum": "fixed"
+    },
+    "pair-07": {
+      "case": "inference-b",
+      "ids": [
+        "inference-b_sub_delay",
+        "inference-b_splice"
+      ],
+      "story": "inference",
+      "stratum": "fixed"
+    },
+    "pair-08": {
+      "case": "mesh-a",
+      "ids": [
+        "mesh-a_sequence",
+        "mesh-a_omit"
+      ],
+      "story": "mesh",
+      "stratum": "fixed"
+    },
+    "pair-09": {
+      "case": "profile-b",
+      "ids": [
+        "profile-b_pause",
+        "profile-b_rush"
+      ],
+      "story": "profile",
+      "stratum": "fixed"
+    },
+    "pair-10": {
+      "case": "routing-a",
+      "ids": [
+        "routing-a_word",
+        "routing-a_splice"
+      ],
+      "story": "routing",
+      "stratum": "fixed"
+    },
+    "pair-11": {
+      "case": "storage-b",
+      "ids": [
+        "storage-b_opener",
+        "storage-b_delay"
+      ],
+      "story": "storage",
+      "stratum": "fixed"
+    },
+    "pair-12": {
+      "case": "sync-a",
+      "ids": [
+        "sync-a_hold",
+        "sync-a_silence"
+      ],
+      "story": "sync",
+      "stratum": "fixed"
+    },
+    "pair-13": {
+      "case": "inference-a",
+      "ids": [
+        "inference-a_half_cues",
+        "inference-a_wrong_open"
+      ],
+      "story": "inference",
+      "stratum": "disagreement"
+    },
+    "pair-14": {
+      "case": "mesh-b",
+      "ids": [
+        "mesh-b_choppy",
+        "mesh-b_wrong_open"
+      ],
+      "story": "mesh",
+      "stratum": "disagreement"
+    },
+    "pair-15": {
+      "case": "profile-a",
+      "ids": [
+        "profile-a_omit",
+        "profile-a_wrong_open"
+      ],
+      "story": "profile",
+      "stratum": "disagreement"
+    },
+    "pair-16": {
+      "case": "routing-b",
+      "ids": [
+        "routing-b_choppy",
+        "routing-b_wrong_open"
+      ],
+      "story": "routing",
+      "stratum": "disagreement"
+    },
+    "pair-17": {
+      "case": "storage-a",
+      "ids": [
+        "storage-a_choppy",
+        "storage-a_opener"
+      ],
+      "story": "storage",
+      "stratum": "disagreement"
+    },
+    "pair-18": {
+      "case": "sync-b",
+      "ids": [
+        "sync-b_choppy",
+        "sync-b_wrong_open"
+      ],
+      "story": "sync",
+      "stratum": "disagreement"
+    }
+  },
+  "suite": "ece8a3d603bd982c5165e5e3959c8cc4a825d17af79be12383d7f8e5bbf8d61e"
+}

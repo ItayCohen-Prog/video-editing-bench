@@ -1,4 +1,4 @@
-"""Build a preregistered panel of competing complete edits, never synthetic votes."""
+"""Build a frozen panel of competing complete edits, never synthetic votes."""
 
 import argparse
 import json
@@ -125,6 +125,26 @@ def render(root, dest):
     write(dest / "design.json", {"suite": manifest["id"], "pairs": specs, "clips": clips})
 
 
+def replicate(root, dest):
+    """Render the frozen study without running case selection again."""
+    design = read(Path(__file__).with_name("study.json"))
+    suite = verify(root)
+    if suite["id"] != design["suite"]:
+        raise ValueError("Rebuild the seed-17 clean public suite first")
+    dest.mkdir(parents=True, exist_ok=False)
+    tasks = {}
+    for pair in design["pairs"].values():
+        name = pair["case"]
+        for uid in pair["ids"]:
+            tasks[uid] = (root, dest / uid, name, suite["cases"][name], uid[len(name) + 1 :])
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        clips = dict(zip(tasks, pool.map(make, tasks.values()), strict=True))
+    for uid, clip in clips.items():
+        if [clip["video"], clip["captions"]] != design["media"][uid]:
+            raise ValueError(f"Stimulus drift: {uid}. Check media tool versions.")
+    write(dest / "design.json", {"suite": suite["id"], "pairs": design["pairs"], "clips": clips})
+
+
 def ballot(root, dest, output, seed=None):
     import shutil
 
@@ -174,7 +194,12 @@ if __name__ == "__main__":
     p.add_argument("suite", type=Path)
     p.add_argument("renders", type=Path)
     p.add_argument("packet", type=Path)
+    p.add_argument(
+        "--select",
+        action="store_true",
+        help="Explore new model disagreements instead of the frozen study",
+    )
     args = p.parse_args()
     if not args.renders.exists():
-        render(args.suite, args.renders)
+        (render if args.select else replicate)(args.suite, args.renders)
     ballot(args.suite, args.renders, args.packet)
