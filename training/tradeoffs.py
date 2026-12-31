@@ -5,6 +5,7 @@ import json
 import random
 import secrets
 from concurrent.futures import ProcessPoolExecutor
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -77,24 +78,50 @@ def make(args):
     }
 
 
+def disagreement(options, clips):
+    # Active sampling: disagreement, never a preferred winner. Use before collecting any votes.
+    candidates = []
+    for a, b in combinations(options, 2):
+        x, y = [clips[k]["grade"]["reward"] for k in (a, b)]
+        v = np.subtract(x["measurements"]["edit"], y["measurements"]["edit"])
+        if not v.min() < 0 < v.max():
+            continue
+        gap = x["utility"] - y["utility"]
+        equal = gap - x["contributions"]["edit"] + y["contributions"]["edit"] + v.sum()
+        if gap * equal < 0:
+            candidates.append((min(abs(gap), abs(equal)), a, b))
+    if not candidates:
+        raise ValueError("No trade-off with model disagreement")
+    return list(max(candidates)[1:])
+
+
 def render(root, dest):
     manifest = verify(root)
-    by_story = sorted({case["story"] for case in manifest["cases"].values()})
-    if len(by_story) != 6:
+    stories = sorted({case["story"] for case in manifest["cases"].values()})
+    if len(stories) != 6:
         raise ValueError("Use the full clean public round")
     dest.mkdir(parents=True, exist_ok=False)
     specs = {}
-    tasks = []
+    tasks = {}
     for i, pair in enumerate(PAIRS):
-        story = by_story[i % 6]
+        story = stories[i % 6]
         name = story + ("-a" if (i + i // 6) % 2 == 0 else "-b")
         key = f"pair-{i + 1:02}"
-        spec = specs[key] = {"story": story, "case": name, "faults": pair}
-        spec["ids"] = [key + "-0", key + "-1"]
-        for code, fault in zip(spec["ids"], pair, strict=True):
-            tasks.append((root, dest / code, name, manifest["cases"][name], fault))
-    with ProcessPoolExecutor(max_workers=3) as pool:
-        clips = dict(zip([args[1].name for args in tasks], pool.map(make, tasks), strict=True))
+        choices = list(pair) if i < 12 else sorted({f for group in PAIRS for f in group})
+        ids = [name + "_" + f for f in choices]
+        specs[key] = {
+            "story": story,
+            "case": name,
+            "ids": ids,
+            "stratum": "fixed" if i < 12 else "disagreement",
+        }
+        for code, fault in zip(ids, choices, strict=True):
+            tasks[code] = (root, dest / code, name, manifest["cases"][name], fault)
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        clips = dict(zip(tasks, pool.map(make, tasks.values()), strict=True))
+    for pair in specs.values():
+        if pair["stratum"] == "disagreement":
+            pair["ids"] = disagreement(pair["ids"], clips)
     write(dest / "design.json", {"suite": manifest["id"], "pairs": specs, "clips": clips})
 
 
