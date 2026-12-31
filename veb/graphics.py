@@ -4,6 +4,7 @@ import math
 from functools import lru_cache
 
 import av
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from .common import FPS
@@ -64,8 +65,6 @@ def compose(path, plates, topic, title, index, lift):
             im = draw(plate, topic, title, COLORS[index], t, index)
             frame = av.VideoFrame.from_image(im).reformat(format="yuv420p")
             if lift:
-                import numpy as np
-
                 y = np.frombuffer(frame.planes[0], np.uint8)
                 y[:] = y.astype(np.int16).clip(lift, 255) - lift
             mux.mux(stream.encode(frame))

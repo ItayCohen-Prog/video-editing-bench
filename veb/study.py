@@ -63,7 +63,7 @@ def agreement(folders):
     by_case = {}
     scores = {}
     study = None
-    if len(set(f.resolve() for f in folders)) != len(folders):
+    if len({f.resolve() for f in folders}) != len(folders):
         raise ValueError("Repeated ballot folder")
     for folder in folders:
         key = read(folder / "key.json")

@@ -8,6 +8,7 @@ import numpy as np
 
 from .common import BASE, FPS, RATE, SPF, digest, fingerprint, read, write
 from .graphics import compose, screen_frames
+from .timeline import expected
 
 DELIVERY = """Deliver /work/edit.mp4 and /work/edit.srt. Use one H.264 yuv420p 360x640
 20 fps CFR stream and one AAC mono 24000 Hz stream, both starting at zero.
@@ -37,6 +38,10 @@ def build_story(folder, story, assets, speech, rng):
     rng.shuffle(order)
     if len(story["takes"]) != 8 or len(story["screens"]) != 2:
         raise ValueError("Each story needs eight takes and two recordings")
+    if len({title for _, title, _ in story["takes"]}) != 8:
+        raise ValueError("Use unique roll titles")
+    if any(not title or len(title) > 30 for _, title, _ in story["takes"]):
+        raise ValueError("Use short nonempty titles")
     plates = [screen_frames(assets / f"{n}.mp4") for n in story["screens"]]
     rolls = {}
     roll_ids = {}
@@ -105,7 +110,9 @@ def build(dest, seed=17, spec=None, only=None):
     spec = spec or BASE / "stories.json"
     assets = spec.parent / "assets"
     stories = read(spec)
-    if spec != BASE / "stories.json" and not (spec.parent / "SOURCES.md").is_file():
+    if spec != BASE / "stories.json" and not (
+        (spec.parent / "SOURCES.md").is_file() and (spec.parent / "SOURCES.md").read_text().strip()
+    ):
         raise ValueError("Private packs need SOURCES.md alongside the spec")
     if only:
         stories = {only: stories[only]}
@@ -117,7 +124,11 @@ def build(dest, seed=17, spec=None, only=None):
                 raise ValueError("Invalid story name")
             folder = dest / name
             cases = build_story(folder, story, assets, speech, random.Random(f"{seed}/{name}"))
+
             for suffix, case in cases.items():
+                timeline = expected(folder, case)
+                if len(timeline.frames) > 400 or timeline.insert.stop > len(timeline.frames):
+                    raise ValueError("Edit exceeds delivery bounds")
                 suite["cases"][f"{name}-{suffix}"] = {"story": name, **case}
             suite["media"][name] = {p.name: digest(p) for p in sorted(folder.iterdir())}
     suite["id"] = fingerprint(suite)
