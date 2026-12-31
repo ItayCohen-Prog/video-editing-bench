@@ -141,7 +141,7 @@ def measure(reference, frames, timeline, audio, path):
 
     return {
         "edit": np.round(values, 7).tolist(),
-        "shots": out,
+        "shots": [list(segment) for segment in out],
         "story": (alignment(ref, out) - np.ones(9)).round(7).tolist(),
         "sync": (sum((delay(t) for t in lags), np.zeros(5)) / len(cues)).round(7).tolist(),
         "visual": (motion(frames) - motion(reference)).round(7).tolist(),
