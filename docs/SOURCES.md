@@ -55,3 +55,12 @@ color-corrected and dubbed. The same CC BY 2.0 attribution applies.
   subset. Computed luma descriptors on silent derivatives of generated ads,
   aggregated expert votes, omitted evaluator IDs and media. Used for the
   unsuccessful transfer experiment. No endorsement implied.
+* [Rapidata, Text-to-Video Human Preferences](https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k/tree/0bead99bda127232c0d1b07247cd17d878fce442),
+  [Apache 2.0](AVS-LICENSE.txt). The visual table takes aesthetic vote
+  counts for seven single-output generator families and computes new features
+  from the linked silent, generated GIF previews. No media, participant
+  details or generator outputs are redistributed in that table.
+* The lab development pack uses original short lines, eSpeak NG as above,
+  and procedurally animated FFmpeg test patterns. Both held-out stress tests
+  use the CC BY 2.0 public stories. Agent renders in both tracks are
+  adaptations of those same twelve screen recordings. Preserve this notice.
