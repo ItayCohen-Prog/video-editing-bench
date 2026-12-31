@@ -99,7 +99,11 @@ Open [results/index.html](results/index.html) in a local checkout for the
 interactive case matrix, video players, captions and transcripts. Compare
 [Sonnet's rescue plan and observations](results/rescue/sonnet/profile-a/agent.log)
 with the [corresponding export](results/rescue/sonnet/profile-a/edit.mp4).
-All 48 agent attempts are retained.
+All 48 agent attempts are retained. Of 27 submitted exports, 22 match both
+reference files byte for byte. The two policies both delivered on six
+briefs. Only one brief yielded two distinct cuts. The kit handles much of
+the craft once an agent finds the right plan. This limits the value of
+these particular runs for studying preference between alternative edits.
 
 **One real failure** occurs on the last beat of `storage-b`. Both agents
 selected the right sentence and delivered the correct captions. The client

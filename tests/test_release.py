@@ -82,3 +82,21 @@ def test_installation_receipt_is_a_separate_two_brief_run():
         calls.extend(trial["usage"]["calls"])
     assert len(calls) == 8
     assert round(sum(call["list_usd"] for call in calls), 7) == 0.2000446
+
+
+def test_count_unique_playable_comparisons():
+    counts = []
+    for track in ("clean", "rescue"):
+        root = Path("results") / track
+        reference = read(root / "oracle.json")["trials"]
+        runs = [read(root / e / "run.json")["trials"] for e in ("haiku", "sonnet")]
+        delivered = matches = paired = distinct = 0
+        for name, ref in reference.items():
+            candidates = [r[name]["artifacts"] for r in runs if r[name]["status"] == "ok"]
+            delivered += len(candidates)
+            matches += candidates.count(ref["artifacts"])
+            paired += len(candidates) == 2
+            distinct += len(candidates) == 2 and candidates[0] != candidates[1]
+        counts.append((delivered, matches, paired, distinct))
+    assert sum(x for _, x, _, _ in counts) == 22
+    assert [(n, p, d) for n, _, p, d in counts] == [(18, 6, 1), (9, 0, 0)]
