@@ -1,0 +1,40 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - name: Install media tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg bubblewrap
+          uv sync --locked
+      - name: Static checks
+        run: |
+          uv run --frozen ruff check .
+          uv run --frozen ruff format --check .
+      - name: Refit, render, corrupt and replay
+        run: uv run --frozen python -m pytest -q
+      - name: Exercise the standalone editor contract
+        run: |
+          uv run --frozen veb build runs/smoke --only sync
+          uv run --frozen veb run runs/smoke runs/external --agent examples/shell
+          uv run --frozen veb replay runs/smoke runs/external
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          trials = json.loads(Path('runs/external/run.json').read_text())['trials']
+          assert all(t["status"] == "ok" and len(t["artifacts"]) == 2 for t in trials.values())
+          PY
