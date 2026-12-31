@@ -5,12 +5,22 @@ from pathlib import Path
 
 import numpy as np
 
-from training.ranking import assess, inter_rater
 from veb.common import BASE, read, write
+from veb.ranking import assess, inter_rater
 from veb.rhythm import NAMES
 from veb.sequence import FIELDS, SYNC, delay
 
 ROOT = Path(__file__).parent
+
+
+def visual():
+    data = read(ROOT / "rapidata.json")
+    x, groups, votes = [], [], []
+    for group, a, b, n, m in data["pairs"]:
+        x.append(np.array(data["clips"][a]["x"]) - data["clips"][b]["x"])
+        groups.append(group)
+        votes.append([n, m])
+    return vote_model(x, groups, votes)
 
 
 def adverts():
@@ -21,6 +31,10 @@ def adverts():
         x.append(np.array(data["clips"][a]["x"]) - data["clips"][b]["x"])
         groups.append(item["group"])
         votes.append(item["votes"])
+    return vote_model(x, groups, votes)
+
+
+def vote_model(x, groups, votes):
     target = [a / (a + b) for a, b in votes]
     weights = np.sum(votes, axis=1)
     y = np.concatenate([[1] * a + [0] * b for a, b in votes])
@@ -36,10 +50,12 @@ def adverts():
             "temporal": NAMES[4:],
             "cuts": ["cut_rate"],
         },
+        counts=weights,
     )
     return model, {
         "pairs": len(votes),
         "votes": int(np.sum(votes)),
+        "groups": len(set(groups)),
         "rater_agreement": inter_rater(votes),
         "tied_pairs": target.count(0.5),
         "models": metrics,
@@ -91,6 +107,6 @@ def sync():
 
 
 if __name__ == "__main__":
-    panels = {"adverts": adverts(), "story": story(), "sync": sync()}
+    panels = {"visual": visual(), "adverts": adverts(), "story": story(), "sync": sync()}
     write(BASE / "panels.json", {k: v[0] for k, v in panels.items()})
     write(ROOT / "panels.json", {k: v[1] for k, v in panels.items()})

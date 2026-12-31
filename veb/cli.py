@@ -6,15 +6,24 @@ from pathlib import Path
 
 from .common import read
 from .grade import grade
-from .report import board, replay, run, summary
+from .report import board, replay, rescore, run, summary
 from .rescue import rescue
-from .study import agreement, packet
+from .study import agreement, calibrate, compare, packet
 from .suite import build, verify
 
 
 def main():
     p = argparse.ArgumentParser(prog="veb", description=__doc__)
     subs = p.add_subparsers(dest="cmd", required=True)
+    retry = subs.add_parser("rescore", help="Apply the current judge to a frozen run")
+    for name in ("suite", "source", "destination"):
+        retry.add_argument(name, type=Path)
+    compare_cmd = subs.add_parser("compare")
+    for name in ("first", "second"):
+        compare_cmd.add_argument(name, type=Path)
+    compare_cmd.add_argument("case")
+    compare_cmd.add_argument("--calibration", type=Path)
+    subs.add_parser("calibrate").add_argument("folders", type=Path, nargs="+")
     study = subs.add_parser("study")
     for name in ("suite", "first", "second", "destination"):
         study.add_argument(name, type=Path)
@@ -48,7 +57,13 @@ def main():
             sub.add_argument("--seconds", type=int, default=90)
             sub.add_argument("--only")
     args = p.parse_args()
-    if args.cmd == "study":
+    if args.cmd == "rescore":
+        print(summary(rescore(args.suite, args.source, args.destination)))
+    elif args.cmd == "calibrate":
+        print(json.dumps(calibrate(args.folders), indent=2))
+    elif args.cmd == "compare":
+        print(json.dumps(compare(args.first, args.second, args.case, args.calibration), indent=2))
+    elif args.cmd == "study":
         print("Review pairs", packet(args.suite, args.first, args.second, args.destination))
     elif args.cmd == "agreement":
         print(json.dumps(agreement(args.folders), indent=2))

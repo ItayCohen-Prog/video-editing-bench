@@ -1,6 +1,7 @@
 """Comparable runs share a complete case set, suite, scorer and model."""
 
 import platform
+import shutil
 import statistics
 import subprocess
 import sys
@@ -27,6 +28,11 @@ def evaluator():
                 "grade.py",
                 "fidelity.py",
                 "model.json",
+                "editorial.py",
+                "sequence.py",
+                "rhythm.py",
+                "reward.py",
+                "reward.json",
             )
         }
     )
@@ -67,7 +73,7 @@ def run(root, dest, editor, seconds, agent=None, driver=None, only=None, kit=Tru
         "environment": env,
         "source": source,
         "kit": digest(BASE / "render.py") if kit else None,
-        "model": digest(BASE / "model.json"),
+        "model": digest(BASE / "reward.json"),
         "cases": sorted(cases),
         "trials": {},
     }
@@ -76,18 +82,7 @@ def run(root, dest, editor, seconds, agent=None, driver=None, only=None, kit=Tru
         folder = root / case["story"]
         out = dest / name
         trial = attempt(folder, case, out, editor, seconds, agent, driver, kit)
-        start = time.monotonic()
-        result = grade(folder, case, out) if trial["status"] == "ok" else failure(trial["status"])
-        write(out / "grade.json", result)
-        trial.update(
-            {
-                "verify_seconds": round(time.monotonic() - start, 3),
-                "story": case["story"],
-                "artifacts": artifacts(out),
-                "evidence": digest(out / "grade.json"),
-                **{k: result[k] for k in ["score", "resolved", "components"]},
-            }
-        )
+        score_trial(folder, case, out, trial)
         report["trials"][name] = trial
         write(dest / "run.json", report)
         print(
@@ -98,16 +93,70 @@ def run(root, dest, editor, seconds, agent=None, driver=None, only=None, kit=Tru
     return report
 
 
+def score_trial(folder, case, out, trial):
+    start = time.monotonic()
+    result = grade(folder, case, out) if trial["status"] == "ok" else failure(trial["status"])
+    write(out / "grade.json", result)
+    trial.update(
+        {
+            "verify_seconds": round(time.monotonic() - start, 3),
+            "log": digest(out / "agent.log"),
+            "story": case["story"],
+            "artifacts": artifacts(out),
+            "evidence": digest(out / "grade.json"),
+            **{k: result[k] for k in ["score", "resolved", "components"]},
+        }
+    )
+
+
+def rescore(root, source, dest):
+    """Apply an updated grader to a frozen run. Keep agent failures and budget receipts."""
+    suite = verify(root)
+    report = read(source / "run.json")
+    summary(report)
+    if report["suite"] != suite["id"]:
+        raise ValueError("Suite changed")
+    dest.mkdir(parents=True, exist_ok=False)
+    report["original_run"] = digest(source / "run.json")
+    report["evaluator"] = evaluator()
+    report["model"] = digest(BASE / "reward.json")
+    for name in report["cases"]:
+        case = suite["cases"][name]
+        before, out = source / name, dest / name
+        trial = report["trials"][name]
+        if (
+            artifacts(before) != trial["artifacts"]
+            or digest(before / "grade.json") != trial["evidence"]
+            or ("log" in trial and digest(before / "agent.log") != trial["log"])
+        ):
+            raise ValueError(f"Artifact drift: {name}")
+        out.mkdir()
+        for asset in ["agent.log", *artifacts(before)]:
+            shutil.copyfile(before / asset, out / asset)
+        score_trial(root / case["story"], case, out, trial)
+    write(dest / "run.json", report)
+    return report
+
+
 def replay(root, dest):
     suite = verify(root)
     report = read(dest / "run.json")
-    if report["suite"] != suite["id"] or report["evaluator"] != evaluator():
+    summary(report)
+    if (
+        report["suite"] != suite["id"]
+        or report["evaluator"] != evaluator()
+        or report["model"] != digest(BASE / "reward.json")
+    ):
         raise ValueError("Suite or evaluator changed")
     for name in report["cases"]:
         row = report["trials"][name]
         out = dest / name
         case = suite["cases"][name]
-        if row["artifacts"] != artifacts(out) or row["evidence"] != digest(out / "grade.json"):
+        if (
+            row["artifacts"] != artifacts(out)
+            or row["evidence"] != digest(out / "grade.json")
+            or row["log"] != digest(out / "agent.log")
+        ):
             raise ValueError(f"Artifact drift: {name}")
         result = (
             grade(root / case["story"], case, out)
@@ -130,7 +179,10 @@ def summary(report):
         pairs.setdefault(row["story"], []).append(row["resolved"])
     both = [all(pair) for pair in pairs.values() if len(pair) == 2]
     costs = [t["cost_usd"] for t in trials]
+    cli = [t["usage"] for t in trials if "list_usd" in t["usage"]]
     return {
+        "list_usd": round(sum(u["list_usd"] for u in cli), 8) if cli else None,
+        "incomplete_calls": sum(not u["complete"] for u in cli),
         "editor": report["editor"],
         "quality": round(statistics.mean(t["score"] for t in trials), 2),
         "resolved": sum(t["resolved"] for t in trials),
@@ -146,20 +198,23 @@ def board(reports):
     for item in reports[1:]:
         if any(
             item[k] != reports[0][k]
-            for k in ("suite", "cases", "evaluator", "limit_seconds", "kit")
+            for k in ("suite", "cases", "evaluator", "model", "limit_seconds", "kit")
         ):
             raise ValueError("Incomparable runs")
     rows = sorted(
         map(summary, reports), key=lambda r: (r["both"], r["resolved"], r["quality"]), reverse=True
     )
     lines = [
-        "| Editor | Both briefs | Resolved | Quality / 100 | Median s | API USD |",
-        "|:--|--:|--:|--:|--:|--:|",
+        "| Editor | Both briefs | Resolved | Quality / 100 | Median s | API USD | CLI list USD |",
+        "|:--|--:|--:|--:|--:|--:|--:|",
     ]
     for r in rows:
         cost = "unknown" if r["cost_usd"] is None else f"{r['cost_usd']:.5f}"
+        listed = "—" if r["list_usd"] is None else f"{r['list_usd']:.5f}"
+        if r["incomplete_calls"]:
+            listed += " (partial)"
         lines.append(
             f"| {r['editor']} | {r['both']}/{r['pairs']} | {r['resolved']}/{r['total']} | "
-            f"{r['quality']:.2f} | {r['median_s']:.3f} | {cost} |"
+            f"{r['quality']:.2f} | {r['median_s']:.3f} | {cost} | {listed} |"
         )
     return "\n".join(lines)

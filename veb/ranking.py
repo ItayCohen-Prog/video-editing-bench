@@ -35,16 +35,25 @@ def calibrate(x, target, groups):
     pred = np.empty(len(x))
     for mask in folds(groups):
         pred[mask] = x[mask] @ coefficients(x[~mask], target[~mask])
-    grid = np.arange(0, 4.01, 0.01)
-    scores = pred[:, None] * grid
-    loss = (np.logaddexp(0, scores) - target[:, None] * scores).mean(0)
-    factor = float(grid[loss.argmin()])
+    lo, hi = 0.0, 4.0
+    for _ in range(24):
+        mid = (lo + hi) / 2
+        if (pred * (sigmoid(pred * mid) - target)).mean() >= 0:
+            hi = mid
+        else:
+            lo = mid
+    factor = round((lo + hi) / 2, 2)
     return coefficients(x, target), factor
 
 
-def stats(labels, probs, groups):
+def stats(labels, probs, groups, counts=None):
     accuracy = np.where(probs == 0.5, 0.5, np.where(probs > 0.5, labels, 1 - labels))
-    majority = labels != 0.5
+    decisions = labels
+    predictions = probs
+    if counts is not None:
+        decisions = np.add.reduceat(labels, np.r_[0, np.cumsum(counts)[:-1]]) / counts
+        predictions = probs[np.r_[0, np.cumsum(counts)[:-1]]]
+    majority = decisions != 0.5
     # Scores on individual Bernoulli votes, rather than squared error on vote share.
     ll = -(labels * np.log(probs) + (1 - labels) * np.log1p(-probs))
     brier = labels * (1 - probs) ** 2 + (1 - labels) * probs**2
@@ -57,7 +66,7 @@ def stats(labels, probs, groups):
     return {
         "agreement": float(accuracy.mean()),
         "majority_agreement": float(
-            np.mean(np.sign(labels[majority] - 0.5) == np.sign(probs[majority] - 0.5))
+            np.mean(np.sign(decisions[majority] - 0.5) == np.sign(predictions[majority] - 0.5))
         )
         if majority.any()
         else None,
@@ -69,7 +78,7 @@ def stats(labels, probs, groups):
     }
 
 
-def assess(x, y, groups, features, subsets):
+def assess(x, y, groups, features, subsets, counts=None):
     x, y, groups = map(np.asarray, (x, y, groups))
     if len(np.unique(groups)) < 4:
         raise ValueError("Need at least four independent groups")
@@ -80,7 +89,7 @@ def assess(x, y, groups, features, subsets):
         for m in folds(groups):
             w, factor = calibrate(data[~m], y[~m], groups[~m])
             pred[m] = sigmoid(data[m] @ w * factor)
-        metrics[name] = stats(y, pred, groups)
+        metrics[name] = stats(y, pred, groups, counts)
     w, factor = calibrate(x, y, groups)
     # Paired comparisons of group means. Avoid treating repeated votes as new scenes.
     base = np.array(metrics["full"]["group_agreement"])
