@@ -18,7 +18,7 @@ def font(size):
 
 def screen_frames(path):
     with av.open(str(path)) as video:
-        video.streams.video[0].thread_count = 1
+        video.streams.video[0].codec_context.thread_count = 1
         frames = [frame.to_image() for frame in video.decode(video=0)]
     if len(frames) != 200 or any(im.size != (480, 322) for im in frames):
         raise ValueError(f"Expected a 200-frame 480x322 screen capture: {path}")
@@ -56,9 +56,9 @@ def draw(plate, topic, label, color, t, index):
 def compose(path, plates, topic, title, index, lift):
     with av.open(str(path), "w") as mux:
         stream = mux.add_stream("libx264", rate=FPS)
-        stream.width, stream.height = 360, 640
-        stream.pix_fmt = "yuv420p"
-        stream.options = {"preset": "veryfast", "crf": "15", "threads": "2"}
+        stream.codec_context.width, stream.codec_context.height = 360, 640
+        stream.codec_context.pix_fmt = "yuv420p"
+        stream.codec_context.options = {"preset": "veryfast", "crf": "15", "threads": "2"}
         for t in range(72):
             plate = plates[index * 15 + t]
             im = draw(plate, topic, title, COLORS[index], t, index)

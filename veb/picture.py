@@ -25,13 +25,13 @@ def decode(path):
             raise ValueError("Expected exactly one video and one audio stream")
         v = c.streams.video[0]
         a = c.streams.audio[0]
-        v.thread_count = 2
+        v.codec_context.thread_count = 2
         if (
             v.codec_context.name != "h264"
-            or (v.width, v.height) != (360, 640)
+            or (v.codec_context.width, v.codec_context.height) != (360, 640)
             or a.codec_context.name != "aac"
-            or a.rate != RATE
-            or a.channels != 1
+            or a.codec_context.rate != RATE
+            or a.codec_context.channels != 1
             or (v.sample_aspect_ratio and v.sample_aspect_ratio != 1)
         ):
             raise ValueError("Invalid codec, raster or audio layout")
@@ -76,7 +76,7 @@ def reference(folder, timeline):
     lookup = {}
     for name, indices in needed.items():
         with av.open(str(folder / f"{name}.mp4")) as c:
-            c.streams.video[0].thread_count = 1
+            c.streams.video[0].codec_context.thread_count = 1
             for i, frame in enumerate(c.decode(video=0)):
                 if i in indices:
                     yuv = frame.to_ndarray()

@@ -16,7 +16,7 @@ def samples(path):
     frames = []
     with av.open(str(path)) as container:
         stream = container.streams.video[0]
-        stream.thread_count = 1
+        stream.codec_context.thread_count = 1
         last = None
         for frame in container.decode(stream):
             last = frame

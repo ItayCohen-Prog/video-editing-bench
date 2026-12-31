@@ -67,11 +67,10 @@ def download(root, workers, plates):
         target = root / name
         target.parent.mkdir(exist_ok=True)
         expected = hashes[name]
-        if (
-            target.exists()
-            and hashlib.file_digest(target.open("rb"), "sha256").hexdigest() == expected
-        ):
-            return
+        if target.exists():
+            with target.open("rb") as existing:
+                if hashlib.file_digest(existing, "sha256").hexdigest() == expected:
+                    return
         temp = target.with_suffix(".part")
         curl(base + name, temp)
         with temp.open("rb") as f:
