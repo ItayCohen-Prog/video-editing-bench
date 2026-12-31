@@ -29,13 +29,13 @@ LESSONS = [
 ]
 
 
-def lab(root):
+def lab(root, lessons=LESSONS, pattern="testsrc2", seed=31):
     from training.assets import voices
 
     stories = {}
     assets = root / "assets"
     assets.mkdir(parents=True)
-    for i, (name, verb, material, part, hazard, test) in enumerate(LESSONS):
+    for i, (name, verb, material, part, hazard, test) in enumerate(lessons):
         lines = [
             f"Why this {name}|{verb} again",
             f"A new {name}|could help",
@@ -68,7 +68,7 @@ def lab(root):
                     "-f",
                     "lavfi",
                     "-i",
-                    f"testsrc2=size=480x322:rate=20:duration=10,hue=h={n * 22}",
+                    f"{pattern}=size=480x322:rate=20:duration=10,hue=h={n * 22}",
                     "-c:v",
                     "libx264",
                     "-threads",
@@ -79,10 +79,10 @@ def lab(root):
             )
     write(root / "stories.json", stories)
     (root / "SOURCES.md").write_text(
-        "Original synthetic eSpeak speech and FFmpeg testsrc2 geometry."
+        f"Original synthetic eSpeak speech and FFmpeg {pattern} geometry."
     )
     voices(stories, assets / "speech.npz")
-    build(root / "development", 31, root / "stories.json")
+    build(root / "development", seed, root / "stories.json")
 
 
 def export(dest, frames, tape, captions):
