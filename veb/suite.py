@@ -140,11 +140,11 @@ def verify(root):
     suite = read(root / "suite.json")
     if fingerprint({k: v for k, v in suite.items() if k != "id"}) != suite["id"]:
         raise ValueError("Suite fingerprint mismatch")
-    for name, expected in suite["media"].items():
+    for name, expected_hashes in suite["media"].items():
         files = list((root / name).iterdir())
         if (
             any(p.is_symlink() or not p.is_file() for p in files)
-            or {p.name: digest(p) for p in files} != expected
+            or {p.name: digest(p) for p in files} != expected_hashes
         ):
             raise ValueError(f"Changed media: {name}")
     return suite

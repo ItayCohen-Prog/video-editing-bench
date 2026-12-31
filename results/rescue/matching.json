@@ -1,0 +1,381 @@
+{
+  "cases": [
+    "inference-a",
+    "inference-b",
+    "mesh-a",
+    "mesh-b",
+    "profile-a",
+    "profile-b",
+    "routing-a",
+    "routing-b",
+    "storage-a",
+    "storage-b",
+    "sync-a",
+    "sync-b"
+  ],
+  "editor": "matching",
+  "environment": {
+    "av": "19.1.0",
+    "bwrap": "bubblewrap 0.13.1",
+    "ffmpeg": "ffmpeg version n9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "machine": "x86_64",
+    "numpy": "2.6.0",
+    "python": "3.12.14"
+  },
+  "evaluator": "5925f89906692a2432b49d5e0d5e853bcb489a6d637ffe4e7d20bb4141d550b1",
+  "kit": "d6aff8130ac946034c51f870be80c89edf692b7b5941f71cae247626d674e32d",
+  "limit_seconds": 90,
+  "model": "9132b8ddc6963c681f6cd3c7ca43c89b9d36584a1914508cd5799c41a4d52d22",
+  "source": "341332a8b4eee0286158f51173d754bf03cfbf90366d4a09c1a278945e804e0b",
+  "suite": "1a4c0bf2bb977e0caf17016bd5f910510ec9f36597258384371596a8fd0acef7",
+  "trials": {
+    "inference-a": {
+      "artifacts": {
+        "edit.mp4": "871f7fada09bb3d7a8e20717387a34189432b6ae2c5ca77bb0131e28b82b3297",
+        "edit.srt": "1dee45f25298a184426008641c88dbde45fe0d8215e38f32710be942867b9df5"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 0.4321608040201005,
+        "coverage": 0.4321608040201005,
+        "cutaway": 1.0,
+        "cuts": 0.0,
+        "dialogue": 0.8,
+        "duration": 1.0,
+        "fidelity": 0.43040426012657773,
+        "mix": 0.7,
+        "motion": 0.4321608040201005,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "08b1f712c40f2504096000d5a4dd3552244b65d4fb28061dddcb76a6990a5349",
+      "exit": 0,
+      "resolved": false,
+      "score": 54.312,
+      "seconds": 0.615,
+      "status": "ok",
+      "story": "inference",
+      "usage": {},
+      "verify_seconds": 0.662
+    },
+    "inference-b": {
+      "artifacts": {
+        "edit.mp4": "15dd81404eced0ba4e9ded5e28af8ccbf93cbbf678282985c6e9afba4d896d87",
+        "edit.srt": "03a0db937f75010bf4a7da298178d20532092ae41ac740efa7a7df24ccdb28af"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 0.28169014084507044,
+        "coverage": 0.28169014084507044,
+        "cutaway": 1.0,
+        "cuts": 0.0,
+        "dialogue": 0.9,
+        "duration": 1.0,
+        "fidelity": 0.2805050146014582,
+        "mix": 0.8,
+        "motion": 0.28169014084507044,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "6f10ae8d64d1660c7733d427edc0dc61d6a58833613706dff8263edb53e54fc0",
+      "exit": 0,
+      "resolved": false,
+      "score": 51.502,
+      "seconds": 0.465,
+      "status": "ok",
+      "story": "inference",
+      "usage": {},
+      "verify_seconds": 0.464
+    },
+    "mesh-a": {
+      "artifacts": {
+        "edit.mp4": "f155bb73877ee50ff3e5781866186e3463c7787b48a758cd366dfcf423db0d54",
+        "edit.srt": "9ab210daed8022cae0bbd0c7c8bb84522d48362828c7a4fe6b78306fb0833064"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 0.7535545023696683,
+        "coverage": 0.7535545023696683,
+        "cutaway": 0.0,
+        "cuts": 0.5,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "fidelity": 0.7500374303220185,
+        "mix": 1.0,
+        "motion": 0.7535545023696683,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "ac48e90a346bc6db5f875873d43cef21afc1d87f1b8b34295efbdd15fec80f44",
+      "exit": 0,
+      "resolved": false,
+      "score": 68.079,
+      "seconds": 0.416,
+      "status": "ok",
+      "story": "mesh",
+      "usage": {},
+      "verify_seconds": 0.665
+    },
+    "mesh-b": {
+      "artifacts": {
+        "edit.mp4": "99edababf42ba3ddd6f1f41a4184e7478c45166376a00dbdc9ce96b7e0b5a9ba",
+        "edit.srt": "be3de4eae2a9d0b5863bb722a134b953afecb79732f86d20dead0f11c7ac803d"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 0.5630630630630631,
+        "coverage": 0.5630630630630631,
+        "cutaway": 1.0,
+        "cuts": 0.6666666666666666,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "fidelity": 0.5602510737165461,
+        "mix": 1.0,
+        "motion": 0.5630630630630631,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "c891212ace20524e16ada680ca5a7a79f14d8b3abb225ec26fb16c8d6aa87262",
+      "exit": 0,
+      "resolved": false,
+      "score": 68.323,
+      "seconds": 0.565,
+      "status": "ok",
+      "story": "mesh",
+      "usage": {},
+      "verify_seconds": 0.562
+    },
+    "profile-a": {
+      "artifacts": {
+        "edit.mp4": "b87e39aa6123df6c04f902713f06d5b00c8a5a7174c43bc3e25e4df053aa6799",
+        "edit.srt": "edb21fb51afa06c05ae6177de4acf22ebb9ad5e29ba88eaa86ec38b8a5ba1c03"
+      },
+      "components": {
+        "captions": 0.0,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 0.7,
+        "duration": 0.6,
+        "fidelity": 0.0,
+        "mix": 0.0,
+        "motion": 0.0,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "9c564acb01eb563ea6cb424bd3da7aa86602a496f78237ad2f4edcb2fbc34c17",
+      "exit": 0,
+      "resolved": false,
+      "score": 13.5,
+      "seconds": 0.465,
+      "status": "ok",
+      "story": "profile",
+      "usage": {},
+      "verify_seconds": 0.463
+    },
+    "profile-b": {
+      "artifacts": {
+        "edit.mp4": "46aa8297f4cc6f91c696999da07e51fb35cf2dbbb98342f1d2b2552c44a7c74b",
+        "edit.srt": "5c58c79e0a351e164cd314596d1db64a40f5e613e2a36ca97fad77d7513d5f36"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 0.8,
+        "duration": 1.0,
+        "fidelity": 0.0,
+        "mix": 0.7,
+        "motion": 0.0,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "d904c0b2bea4b07457e8b08290b8a314abea3b8239af4e55d6bf9ebd38f605be",
+      "exit": 0,
+      "resolved": false,
+      "score": 35.5,
+      "seconds": 0.465,
+      "status": "ok",
+      "story": "profile",
+      "usage": {},
+      "verify_seconds": 0.45
+    },
+    "routing-a": {
+      "artifacts": {
+        "edit.mp4": "aea79f9b251af82bfe5eca0e7a8cfb2272944ee0a934e1b618e5b1dac9c29437",
+        "edit.srt": "c1fbccfae3e3e4ab5ea4e8a6e7c77ace50065b6d1d1dc0d994c5c0439dbcfb28"
+      },
+      "components": {
+        "captions": 0.9,
+        "color": 0.1917808219178082,
+        "coverage": 0.1917808219178082,
+        "cutaway": 1.0,
+        "cuts": 0.3333333333333333,
+        "dialogue": 0.9,
+        "duration": 0.6,
+        "fidelity": 0.19042238853552246,
+        "mix": 0.6,
+        "motion": 0.1917808219178082,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "4287050857a09148a432e8533df653b295f4150cceb417b14f4ace7ee6ccb8d7",
+      "exit": 0,
+      "resolved": false,
+      "score": 46.79,
+      "seconds": 0.415,
+      "status": "ok",
+      "story": "routing",
+      "usage": {},
+      "verify_seconds": 0.433
+    },
+    "routing-b": {
+      "artifacts": {
+        "edit.mp4": "99a092e731728acbc3f80e86ef05350ed14ac0fe0468c4941f7333d432c278c2",
+        "edit.srt": "19a4b3e28acfcffeaf1a4d916990b719f1805fafc34b6ac43e44b1f1505c2b88"
+      },
+      "components": {
+        "captions": 0.9,
+        "color": 0.3532110091743119,
+        "coverage": 0.3532110091743119,
+        "cutaway": 0.0,
+        "cuts": 0.16666666666666666,
+        "dialogue": 0.8,
+        "duration": 0.6,
+        "fidelity": 0.35086236511016133,
+        "mix": 0.6,
+        "motion": 0.3532110091743119,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "b8e9b9995c86a0825f9cdca0b37c9aab0e439d5e79ee43493e96104ed19c081d",
+      "exit": 0,
+      "resolved": false,
+      "score": 44.113,
+      "seconds": 0.415,
+      "status": "ok",
+      "story": "routing",
+      "usage": {},
+      "verify_seconds": 0.471
+    },
+    "storage-a": {
+      "artifacts": {
+        "edit.mp4": "e07fbc091ce6760f3a6443fefd5aee3f75ce99e28bcb302b432297628fac9a65",
+        "edit.srt": "e304bd71b5d390ef29dfe4f2975c0990b7b2f33066b188d5a7f7a56df007ce77"
+      },
+      "components": {
+        "captions": 0.3,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 0.8,
+        "duration": 0.8,
+        "fidelity": 0.0,
+        "mix": 0.0,
+        "motion": 0.0,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "b250b92581c0597d77715a57e5a01acb1bb1bd0847cb2ab0074c3fdb3f08f942",
+      "exit": 0,
+      "resolved": false,
+      "score": 20.5,
+      "seconds": 0.465,
+      "status": "ok",
+      "story": "storage",
+      "usage": {},
+      "verify_seconds": 0.44
+    },
+    "storage-b": {
+      "artifacts": {
+        "edit.mp4": "17d2763729bd22a5df4c429bdb03d3cd408c13dda36c4609fec9d8284f7f6a86",
+        "edit.srt": "a2f52423ec3dbe9e83e3e18e270c20864ff4f882265cd9691ce9a4374ddabd95"
+      },
+      "components": {
+        "captions": 0.7,
+        "color": 0.2324561403508772,
+        "coverage": 0.2324561403508772,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 0.8,
+        "duration": 0.8,
+        "fidelity": 0.23144174935621112,
+        "mix": 0.0,
+        "motion": 0.2324561403508772,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "5db8231eb76b33ac10c8b9d927b422f0122f7f106635ba8757e825b771d238d1",
+      "exit": 0,
+      "resolved": false,
+      "score": 33.928,
+      "seconds": 0.465,
+      "status": "ok",
+      "story": "storage",
+      "usage": {},
+      "verify_seconds": 0.489
+    },
+    "sync-a": {
+      "artifacts": {
+        "edit.mp4": "8091647f646699d5f807487691e5e3c79cda6581cd90c36efc373f34ad2cdb84",
+        "edit.srt": "d3296ebaa8b035bf9750768661234bd54084681854437bd4e02b4f26ff4ecebb"
+      },
+      "components": {
+        "captions": 0.9,
+        "color": 0.6142857142857143,
+        "coverage": 0.6142857142857143,
+        "cutaway": 0.0,
+        "cuts": 0.16666666666666666,
+        "dialogue": 0.8,
+        "duration": 0.7,
+        "fidelity": 0.611765253397531,
+        "mix": 0.7,
+        "motion": 0.6142857142857143,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "99b462919c17c5fda5a9a72cda8e912610ebee8cce06aae865387321c5a2be22",
+      "exit": 0,
+      "resolved": false,
+      "score": 53.465,
+      "seconds": 0.415,
+      "status": "ok",
+      "story": "sync",
+      "usage": {},
+      "verify_seconds": 0.477
+    },
+    "sync-b": {
+      "artifacts": {
+        "edit.mp4": "cf570e74291f9bf8a34eab7308fd756755a0f47f7b454a643b4a27fd24cdfc71",
+        "edit.srt": "ead76abfabb567f084815e16100cf43b9a0330ed9babf11d51b2e1f53f8932a0"
+      },
+      "components": {
+        "captions": 0.9,
+        "color": 0.375,
+        "coverage": 0.375,
+        "cutaway": 0.0,
+        "cuts": 0.16666666666666666,
+        "dialogue": 1.0,
+        "duration": 0.7,
+        "fidelity": 0.37336313076719985,
+        "mix": 0.9,
+        "motion": 0.375,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "ba638acc39e1d992f3c659911909b1e966f976e1159e02110601c5d4c95262a6",
+      "exit": 0,
+      "resolved": false,
+      "score": 49.817,
+      "seconds": 0.465,
+      "status": "ok",
+      "story": "sync",
+      "usage": {},
+      "verify_seconds": 0.504
+    }
+  }
+}
