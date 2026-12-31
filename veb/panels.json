@@ -77,5 +77,42 @@
       "late",
       "severe"
     ]
+  },
+  "visual": {
+    "coefficients": [
+      2.821492965,
+      -0.160276542,
+      -0.601663113,
+      -1.32456412,
+      0.142047064,
+      0.071711301,
+      -0.177467797,
+      -0.939711879,
+      -0.225685509,
+      0.481771303,
+      0.410284451,
+      0.647280253,
+      -0.006555686,
+      -0.025203261,
+      -0.043414002
+    ],
+    "factor": 1.23,
+    "features": [
+      "detail",
+      "contrast",
+      "clipping",
+      "texture_variation",
+      "motion",
+      "jerk",
+      "freeze",
+      "cut_rate",
+      "peak_motion",
+      "opening_energy",
+      "opening_change",
+      "range",
+      "drift",
+      "rhythm",
+      "ending_energy"
+    ]
   }
 }

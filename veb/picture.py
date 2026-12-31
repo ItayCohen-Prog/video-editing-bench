@@ -89,8 +89,7 @@ def reference(folder, timeline):
     return [lookup[key] for key in timeline.frames]
 
 
-def inspect_picture(frames, folder, timeline):
-    refs = reference(folder, timeline)
+def inspect_picture(frames, refs, timeline):
     ok = np.zeros(len(refs), bool)
     color = np.zeros(len(refs), bool)
     motion = np.zeros(len(refs), bool)

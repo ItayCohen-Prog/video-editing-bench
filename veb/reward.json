@@ -1,0 +1,112 @@
+{
+  "edit": {
+    "coefficients": [
+      0.07674911,
+      0.098549973,
+      2.293297735,
+      2.795207273,
+      2.535649664,
+      2.066028323,
+      2.360084721,
+      4.263155982,
+      4.80122188,
+      2.198414739,
+      1.940731751,
+      0.378908753
+    ],
+    "factor": 1,
+    "features": [
+      "spoken_hook",
+      "visual_hook",
+      "order",
+      "retention",
+      "spacing",
+      "transitions",
+      "coverage",
+      "continuity",
+      "caption_text",
+      "caption_timing",
+      "reading_time",
+      "av_lock"
+    ]
+  },
+  "story": {
+    "coefficients": [
+      1.00622354,
+      0.994635918,
+      0.875630126,
+      0.261300259,
+      1.472258507,
+      1.650766481,
+      -0.022310651,
+      0.090861992,
+      0.038478146
+    ],
+    "factor": 1.69,
+    "features": [
+      "support",
+      "precision",
+      "recall",
+      "opener",
+      "sequence",
+      "edits",
+      "pacing",
+      "count",
+      "runtime"
+    ]
+  },
+  "sync": {
+    "coefficients": [
+      -0.522614296,
+      -0.873491489,
+      -0.619811968,
+      -0.428038457,
+      -0.771631479
+    ],
+    "factor": 2.1,
+    "features": [
+      "absolute",
+      "threshold",
+      "lead",
+      "late",
+      "severe"
+    ]
+  },
+  "visual": {
+    "coefficients": [
+      2.821492965,
+      -0.160276542,
+      -0.601663113,
+      -1.32456412,
+      0.142047064,
+      0.071711301,
+      -0.177467797,
+      -0.939711879,
+      -0.225685509,
+      0.481771303,
+      0.410284451,
+      0.647280253,
+      -0.006555686,
+      -0.025203261,
+      -0.043414002
+    ],
+    "factor": 1.23,
+    "features": [
+      "detail",
+      "contrast",
+      "clipping",
+      "texture_variation",
+      "motion",
+      "jerk",
+      "freeze",
+      "cut_rate",
+      "peak_motion",
+      "opening_energy",
+      "opening_change",
+      "range",
+      "drift",
+      "rhythm",
+      "ending_energy"
+    ]
+  }
+}

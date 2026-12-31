@@ -2,22 +2,25 @@
 
 import av
 
-from .picture import decode, inspect_picture
+from .editorial import measure
+from .picture import decode, inspect_picture, reference
+from .reward import judge
 from .sound import captions, inspect_sound
 from .timeline import expected
 
 WEIGHTS = {
     "duration": 5,
-    "dialogue": 15,
-    "sync": 15,
+    "dialogue": 12,
+    "sync": 12,
     "mix": 5,
-    "captions": 15,
-    "coverage": 14,
+    "captions": 12,
+    "coverage": 11,
     "cuts": 8,
     "cutaway": 5,
     "color": 4,
     "motion": 4,
-    "fidelity": 10,
+    "fidelity": 2,
+    "editorial": 20,
 }
 
 
@@ -36,11 +39,19 @@ def grade(folder, case, submission):
         frames, pcm = decode(submission / "edit.mp4")
     except (av.error.FFmpegError, OSError, ValueError, OverflowError) as exc:
         return failure(str(exc) if isinstance(exc, ValueError) else "Missing or undecodable output")
-    visual, video = inspect_picture(frames, folder, timeline)
+    refs = reference(folder, timeline)
+    visual, video = inspect_picture(frames, refs, timeline)
     sound, audio = inspect_sound(pcm, timeline)
     text, srt = captions(submission / "edit.srt", timeline)
     duration = max(0.0, 1 - abs(len(frames) - len(timeline.frames)) / 10)
-    scores = {"duration": duration, **visual, **sound, "captions": text}
+    reward = judge(measure(refs, frames, timeline, audio, submission / "edit.srt"))
+    scores = {
+        "duration": duration,
+        **visual,
+        **sound,
+        "captions": text,
+        "editorial": reward["score"],
+    }
     score = sum(scores[k] * w for k, w in WEIGHTS.items())
     gates = {
         "hook": video["hook"] and all(p["aligned"] for p in audio["phrases"][:2]),
@@ -57,6 +68,7 @@ def grade(folder, case, submission):
         "gates": gates,
         "components": scores,
         "video": video,
+        "reward": reward,
         "audio": audio,
         "srt": srt,
     }

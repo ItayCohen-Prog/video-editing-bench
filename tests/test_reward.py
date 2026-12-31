@@ -1,0 +1,108 @@
+"""Behavior, data separation, calibration and deterministic CPU refits."""
+
+import numpy as np
+import pytest
+
+from training import joint, panels
+from veb.common import BASE, fingerprint, read, write
+from veb.editorial import EDIT
+from veb.grade import grade
+from veb.ranking import calibrate, folds
+from veb.report import evaluator
+from veb.study import calibrate as ballot_calibration
+from veb.suite import verify
+
+
+def test_source_disjoint_and_exchangeable():
+    groups = np.repeat(np.arange(12), 5)
+    data = np.random.default_rng(45).normal(size=(60, 4))
+    y = np.array(data[:, 0] + data[:, 1] > 0.2, dtype=float)
+    for mask in folds(groups):
+        assert not set(groups[mask]) & set(groups[~mask])
+    w, scale = calibrate(data, y, groups)
+    w2, scale2 = calibrate(-data, 1 - y, groups)
+    assert scale == scale2
+    assert np.allclose(w, w2)
+
+
+def test_panel_refits_and_human_ablation():
+    saved = read(BASE / "panels.json")
+    metrics = read(panels.ROOT / "panels.json")
+    for key, refit in (
+        ("adverts", panels.adverts),
+        ("story", panels.story),
+        ("sync", panels.sync),
+        ("visual", panels.visual),
+    ):
+        block, stats = refit()
+        assert np.allclose(saved[key]["coefficients"], block["coefficients"], atol=1e-8)
+        assert block["factor"] == saved[key]["factor"]
+        for baseline, m in stats["models"].items():
+            for measure in ("agreement", "brier", "log_loss", "ece"):
+                assert m[measure] == pytest.approx(metrics[key]["models"][baseline][measure])
+    sync = metrics["sync"]["models"]
+    assert sync["full"]["log_loss"] < sync["magnitude"]["log_loss"]
+    assert metrics["visual"]["votes"] == 27082
+    assert metrics["visual"]["groups"] == 79
+    assert metrics["story"]["sources"] == 60
+
+
+def test_joint_ablations_and_frozen_interventions():
+    model, metrics = joint.fit(read(BASE / "panels.json"))
+    card = read(BASE / "reward.json")
+    assert set(model) == set(card) == {"sync", "edit", "visual", "story"}
+    assert np.allclose(card["edit"]["coefficients"], model["edit"]["coefficients"])
+    assert len(EDIT) == 12 and all(w > 0 for w in model["edit"]["coefficients"])
+    assert metrics == read(joint.ROOT / "joint.json")
+    assert metrics["train_pairs"] == 576
+    assert metrics["test"]["pairs"] == 432
+    assert metrics["challenge"]["pairs"] == 192
+    for split in ("test", "challenge"):
+        m = metrics[split]["agreement"]
+        assert m["full"] > m["edge_only"]
+        assert m["full"] > m["coverage"]
+
+
+def test_caption_effect_independent_of_identical_pixels(suite, oracle, tmp_path):
+    src = oracle / "profile-a"
+    (tmp_path / "edit.mp4").write_bytes((src / "edit.mp4").read_bytes())
+    path = tmp_path / "edit.srt"
+    path.write_text((src / "edit.srt").read_text().replace("ten seconds", "eighty minutes"))
+    original = read(src / "grade.json")
+    case = verify(suite)["cases"]["profile-a"]
+    wrong = grade(suite / "profile", case, tmp_path)
+    assert original["components"]["fidelity"] == wrong["components"]["fidelity"]
+    assert original["reward"]["utility"] > wrong["reward"]["utility"]
+    assert original["reward"]["measurements"]["shots"] == wrong["reward"]["measurements"]["shots"]
+
+
+def test_returned_ballots_by_story(tmp_path):
+    # Generated votes exercise arithmetic only and never enter release weights.
+    folders = []
+    for i in range(3):
+        p = tmp_path / str(i)
+        p.mkdir()
+        order = [1, 0] if i == 1 else [0, 1]
+        key = {
+            str(j): {
+                "name": f"clip{j}",
+                "story": f"film{j // 2}",
+                "scores": [80, 60],
+                "utility": [1, 0],
+                "order": order,
+                "judge": evaluator(),
+            }
+            for j in range(12)
+        }
+        key["0"]["order"] = [0, 1] if i == 0 else [1, 0]
+        token = fingerprint(["fixture", key])
+        write(p / "key.json", {"mapping": key, "study": "fixture", "token": token})
+        votes = ["AB"[item["order"].index(int(i == 2))] for item in key.values()]
+        write(p / "votes.json", {"token": token, "votes": votes})
+        folders.append(p)
+    result = ballot_calibration(folders)
+    assert result["scale"] == pytest.approx(np.log(2), abs=0.01)
+    assert result["human"]["editorial_only_agreement"] == pytest.approx(2 / 3)
+    assert result["out_of_fold"]["log_loss"] < result["uncalibrated"]["log_loss"]
+    with pytest.raises(ValueError):
+        ballot_calibration([*folders, folders[0]])

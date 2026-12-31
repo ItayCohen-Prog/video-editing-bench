@@ -66,7 +66,13 @@ def stats(labels, probs, groups, counts=None):
     return {
         "agreement": float(accuracy.mean()),
         "majority_agreement": float(
-            np.mean(np.sign(decisions[majority] - 0.5) == np.sign(predictions[majority] - 0.5))
+            np.mean(
+                np.where(
+                    predictions[majority] == 0.5,
+                    0.5,
+                    np.sign(decisions[majority] - 0.5) == np.sign(predictions[majority] - 0.5),
+                )
+            )
         )
         if majority.any()
         else None,
@@ -94,7 +100,12 @@ def assess(x, y, groups, features, subsets, counts=None):
     # Paired comparisons of group means. Avoid treating repeated votes as new scenes.
     base = np.array(metrics["full"]["group_agreement"])
     ix = np.random.default_rng(972).integers(0, len(base), size=(5000, len(base)))
+    weights = np.unique(groups, return_counts=True)[1]
     for v in metrics.values():
+        v["agreement_95"] = np.quantile(
+            (np.array(v["group_agreement"])[ix] * weights[ix]).sum(1) / weights[ix].sum(1),
+            [0.025, 0.975],
+        ).tolist()
         d = base - v["group_agreement"]
         v["macro_gain_95"] = np.quantile(d[ix].mean(1), [0.025, 0.975]).tolist()
     return {"features": features, "coefficients": w.round(9).tolist(), "factor": factor}, metrics
