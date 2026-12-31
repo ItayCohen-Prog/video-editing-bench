@@ -102,7 +102,9 @@ def evaluate(test, model):
             acc = float(wins[idx].mean())
             expected = float(conf[idx].mean())
             ece += idx.mean() * abs(acc - expected)
-            bins.append(dict(lower=(5 + k) / 10, n=int(idx.sum()), predicted=expected, actual=acc))
+            bins.append(
+                {"lower": (5 + k) / 10, "n": int(idx.sum()), "predicted": expected, "actual": acc}
+            )
     return {
         "sources": len(np.unique(ids)),
         "pairs": len(x),
