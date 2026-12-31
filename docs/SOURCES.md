@@ -15,3 +15,15 @@ Attribution applies to adaptations too. No endorsement is implied.
 * The downloader pins a dataset revision, checks the score file digest and
   verifies each clip against the release's SHA-256 metadata. Media downloads
   are only needed for rebuilding derived data.
+* The files in `veb/assets` numbered 7, 9, 13, 21, 27, 36, 40, 46, 48, 53, 58
+  and 63 are rescaled, silent, 20 fps H.264 derivatives of the respective
+  `<number>/orig.mp4` recordings. They illustrate topics. Narration describes
+  fictional examples, not findings about the recorded people or products.
+  The story file maps each production to two recordings. Retain this notice
+  when publishing generated footage.
+* Scripts, timed takes and motion graphics are original project material.
+  `speech.npz` contains synthetic speech from those scripts using [eSpeak
+  NG](https://github.com/espeak-ng/espeak-ng) (en-us, 170 wpm) via
+  [espeakng-loader](https://github.com/thewh1teagle/espeakng-loader) 0.2.4.
+  No cloned speaker, music or external speech API. No speech engine is
+  bundled. Original project assets are MIT licensed.

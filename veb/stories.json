@@ -1,0 +1,104 @@
+{
+  "profile": {
+    "title": "Slow builds", "screens": [36,9],
+    "takes": [
+      ["Where did|ten seconds go?", "Lost time", "stopwatch"],
+      ["Your fastest fix|might be deleting code.", "Delete code", "diff"],
+      ["The profiler flags|one hot loop.", "Hot loop", "profile"],
+      ["Cache the result|between builds.", "Warm cache", "cache"],
+      ["Drop the duplicate|validation pass.", "Run once", "duplicate"],
+      ["Cold starts still|pay the full cost.", "Cold start", "cold"],
+      ["Time three runs|before you ship.", "Three runs", "timer"],
+      ["It always saves|ten seconds.", "Guaranteed", "promise"]
+    ],
+    "notes": [
+      ["Ask about ten missing seconds", "Identify the profiler hot loop", "Cache between builds", "Qualify with cold starts", "Verify with three runs"],
+      ["Hook with deleting code", "Locate the hot loop", "Drop duplicate validation", "Keep the cold cost warning", "End on three timed runs"]
+    ]
+  },
+  "mesh": {
+    "title": "Live preview", "screens": [21,27],
+    "takes": [
+      ["Why does the viewport|keep freezing?", "Frozen view", "freeze"],
+      ["A simple sketch|can beat a render.", "Sketch first", "pencil"],
+      ["Every extra face|adds work.", "Face count", "geometry"],
+      ["Use a proxy|while you move.", "Proxy mesh", "proxy"],
+      ["Block the silhouette|before adding detail.", "Silhouette", "outline"],
+      ["The final export|needs full detail.", "Full detail", "export"],
+      ["Check the outline|at phone size.", "Phone check", "mobile"],
+      ["Throw away|the original model.", "Discard it", "trash"]
+    ],
+    "notes": [
+      ["Ask why the viewport freezes", "Explain the extra faces", "Use a proxy for motion", "Protect the full detail export", "Close on the phone check"],
+      ["Open on a sketch beating a render", "Explain face cost", "Block the silhouette", "Restore full detail for export", "Finish with the phone size test"]
+    ]
+  },
+  "routing": {
+    "title": "Route search", "screens": [48,13],
+    "takes": [
+      ["The shortest road|can take longer.", "Shorter road", "road"],
+      ["One wrong turn|breaks this search.", "Wrong turn", "junction"],
+      ["Each junction becomes|a graph node.", "Graph node", "graph"],
+      ["Weight each edge|by travel time.", "Edge weights", "weights"],
+      ["Track the turns|you cannot make.", "Turn rules", "rules"],
+      ["Traffic changes|after you leave.", "Live traffic", "traffic"],
+      ["Compare both routes|at noon.", "Noon test", "compare"],
+      ["Fewer miles|always wins.", "Distance only", "miles"]
+    ],
+    "notes": [
+      ["Open on the shortest road taking longer", "Translate junctions to graph nodes", "Weight by travel time", "Mention changing traffic", "Compare routes at noon"],
+      ["Lead with one wrong turn breaking search", "Show the graph node", "Track impossible turns", "Warn about traffic after leaving", "End with the noon comparison"]
+    ]
+  },
+  "storage": {
+    "title": "Disk forensics", "screens": [46,40],
+    "takes": [
+      ["What ate|your free space?", "Missing space", "space"],
+      ["Two identical names|can fool you.", "Same name", "names"],
+      ["The largest rectangle|is a backup.", "Backup found", "treemap"],
+      ["Sort the folders|by allocated size.", "Size order", "sort"],
+      ["Compare the bytes|before deleting anything.", "Byte check", "bytes"],
+      ["A snapshot may|still hold blocks.", "Held blocks", "snapshot"],
+      ["Check free space|after cleanup.", "Free again", "cleanup"],
+      ["Delete every backup|without checking.", "Wipe all", "wipe"]
+    ],
+    "notes": [
+      ["Ask what ate free space", "Identify the backup rectangle", "Sort by allocated size", "Mention snapshot blocks", "Check space after cleanup"],
+      ["Open with identical names fooling you", "Identify the largest backup", "Compare bytes before deleting", "Mention the snapshot caveat", "Check free space after cleanup"]
+    ]
+  },
+  "inference": {
+    "title": "Model latency", "screens": [7,53],
+    "takes": [
+      ["Can a smaller model|feel slower?", "Small model", "size"],
+      ["A fast average|hides long waits.", "Hidden waits", "average"],
+      ["Requests wait|in a queue.", "Queue time", "queue"],
+      ["Measure time|to first token.", "First token", "token"],
+      ["Plot the slowest|one percent.", "Tail latency", "tail"],
+      ["Batch size changes|the result.", "Batch effect", "batch"],
+      ["Replay the same|request trace.", "Replay trace", "replay"],
+      ["Every request|finishes instantly.", "Zero delay", "instant"]
+    ],
+    "notes": [
+      ["Ask whether a smaller model feels slower", "Explain the request queue", "Measure time to first token", "Mention batch size", "Replay the same trace"],
+      ["Lead on fast averages hiding long waits", "Establish the queue", "Plot the slowest percent", "Add the batch caveat", "End on trace replay"]
+    ]
+  },
+  "sync": {
+    "title": "Sound drift", "screens": [63,58],
+    "takes": [
+      ["Why does speech|drift out of sync?", "Slow drift", "drift"],
+      ["One late clap|ruins the illusion.", "Late clap", "clap"],
+      ["Line up the peak|with the frame.", "Peak match", "peak"],
+      ["Compare the clocks|at both ends.", "Two clocks", "clocks"],
+      ["Slip the audio|by two frames.", "Frame slip", "slip"],
+      ["A fixed offset|cannot fix drift.", "Offset limit", "offset"],
+      ["Review the last|spoken word.", "Last word", "review"],
+      ["Mute the dialogue|and move on.", "Mute all", "mute"]
+    ],
+    "notes": [
+      ["Ask why speech drifts out of sync", "Align peak and frame", "Compare clocks at both ends", "Warn about fixed offset limits", "Review the last word"],
+      ["Hook with the late clap", "Line up the peak", "Slip audio by two frames", "Explain why a fixed offset cannot fix drift", "Check the last spoken word"]
+    ]
+  }
+}
