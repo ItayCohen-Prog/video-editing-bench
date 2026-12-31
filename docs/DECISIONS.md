@@ -97,3 +97,23 @@ paired ranking are explicit design choices for this suite. No human rater
 endorsed these constants. Report the model separately and enable actual
 edit-level blind review. Total API and GPU rental spend for the published
 experiments was USD 0.
+
+## 8. Evaluate policies through a common tool boundary
+
+A rendering helper can hide most of the task. Keep the assisted label,
+give every model the same public bin and one shell tool, and run both
+input conditions. Follow the distinction between agent and environment
+in [Inspect](https://inspect.aisi.org.uk/agents.html). Use the
+[Claude Code print interface](https://code.claude.com/docs/en/cli-reference)
+as a text policy with native tools and customization disabled. Only
+Bubblewrap runs returned commands. No private briefs, credentials or answer
+keys go in messages. The model sees shell observations and chooses when to
+stop. Keep failures and wall-clock timeouts in the denominator.
+
+Budget for this experiment is existing subscription capacity only. Use
+local CPU for fitting, no cloud GPU and no metered API key. Validate the
+CLI first, cap each call, and budget at most five calls per edit for two
+policies across 24 cases plus installation checks. Record reported model,
+tokens and the CLI's USD equivalent separately from incremental API spend.
+A subscription is a limited resource. Do not interpret an equivalent price
+as an invoice or compare it to zero local electricity cost.
