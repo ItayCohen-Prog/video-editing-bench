@@ -30,3 +30,8 @@ Attribution applies to adaptations too. No endorsement is implied.
 * Motion cards use the default font in Pillow ([Aileron Regular,
   SIL Open Font License](https://github.com/python-pillow/Pillow/blob/main/src/PIL/ImageFont.py)).
   No separate font binaries are distributed.
+
+The two movies, captions and frame strip in `results/samples` and
+`docs/pair.jpg` derive from the profile production, including recordings
+36 and 9. The movies are cut, scaled, composited with generated type,
+color-corrected and dubbed. The same CC BY 2.0 attribution applies.

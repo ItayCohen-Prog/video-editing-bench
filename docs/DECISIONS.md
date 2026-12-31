@@ -68,3 +68,32 @@ captions and retake removal as skills from [subthis](https://github.com/ItayCohe
 and short-form production practice. Use source transcripts so an ASR service
 is unnecessary. The public inputs must be buildable without private footage
 or a vendor login. MIT covers project code. Dataset terms are separate.
+
+## 6. Separate planning from recovery and execution
+
+The first experiment on the clean suite ([trial data](../results/clean/greedy.json))
+showed that greedy lexical matching could pass eight of twelve briefs using
+the rendering kit. The supplied timings and exposure offsets did much of
+the work. Keep that result as a planning baseline. Add a [rescue
+track](../results/rescue/) with per-take timecode slips, a physical sync
+signal, unlabelled luma offsets and per-transition revision notes. A matching
+policy without measurement resolves zero. The same choices with signal
+recovery resolve nine. The intervention changes several things at once.
+Only the comparison between matching and signal on the same rescue inputs
+isolates the effect of the repair code. Require explicit separation of
+assisted and unaided protocols to avoid comparing tools as if they were
+model improvements. This follows the agent-plus-harness framing of
+[Timeline-Bench](https://timelinebench.tensortest.com/about).
+
+## 7. Keep the simple fit and disclose its strongest competitor
+
+The nonnegative ranker put all its weight on edge loss. The [single-feature
+analysis](../training/metrics.json) shows exactly equal ranking accuracy for
+this raw statistic. The learned model contributes feature selection and a
+calibrated probability scale. Fitting a more expressive model after seeing
+the held-out results would compromise this split. Reserve new recordings
+for that comparison. The 90/10 diagnostic weighting, anchor, thresholds and
+paired ranking are explicit design choices for this suite. No human rater
+endorsed these constants. Report the model separately and enable actual
+edit-level blind review. Total API and GPU rental spend for the published
+experiments was USD 0.
