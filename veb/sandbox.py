@@ -65,6 +65,11 @@ def execute(root, media, argv, timeout, agent=None, oracle=False, kit=True):
     for path in ["/bin", "/lib", "/lib64"]:
         if Path(path).exists():
             args += ["--ro-bind", path, path]
+    # On Debian, FFmpeg may reach BLAS and LAPACK through symlinks in
+    # /etc/alternatives. Recreate only links into the already mounted /usr/lib.
+    for link in Path("/etc/alternatives").glob("lib*.so*"):
+        if link.is_symlink() and (target := link.resolve()).is_relative_to("/usr/lib"):
+            args += ["--symlink", str(target), str(link)]
     if kit:
         args += ["--ro-bind", str(BASE / "render.py"), "/kit/render.py"]
     if agent:
