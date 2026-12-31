@@ -35,3 +35,23 @@ The two movies, captions and frame strip in `results/samples` and
 `docs/pair.jpg` derive from the profile production, including recordings
 36 and 9. The movies are cut, scaled, composited with generated type,
 color-corrected and dubbed. The same CC BY 2.0 attribution applies.
+
+## Editorial supervision
+
+* [Ogata et al., MEDit-Bench](https://huggingface.co/datasets/kattyan/MEDit-Bench/tree/87c88bc316ac457088342fa988383f0c3400e091),
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+  Only the temporal annotations are used. The transformed comparison vectors
+  in `training/support.json`, story coefficients and story metrics are
+  released under the same license. **The default bundle is for noncommercial
+  research.** MIT covers the software independently of the data. No
+  underlying YouTube media is needed.
+* [Goncalves et al., AVS](https://github.com/amazon-science/avgen-eval-toolkit/tree/9cf014ba2c02551f4494cae685607ca3b5328f43/Human_Annotations).
+  [Apache 2.0](AVS-LICENSE.txt) · [Notice](AVS-NOTICE.txt). Filtered to the
+  shift series in `compiled_filtered_scores.csv`, recoded the delay sign
+  and replaced source names with row indices in `training/offsets.json`.
+  No AudioSet recordings acquired or distributed.
+* [Hopkins et al., Contra Labs, Human Creativity Benchmark](https://huggingface.co/datasets/contralabs/HumanCreativityBenchmark/tree/f58da6ecd0694bebf104151402ed2558f1977053),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ad Video
+  subset. Computed luma descriptors on silent derivatives of generated ads,
+  aggregated expert votes, omitted evaluator IDs and media. Used for the
+  unsuccessful transfer experiment. No endorsement implied.
