@@ -117,3 +117,50 @@ policies across 24 cases plus installation checks. Record reported model,
 tokens and the CLI's USD equivalent separately from incremental API spend.
 A subscription is a limited resource. Do not interpret an equivalent price
 as an invoice or compare it to zero local electricity cost.
+
+## 9. Treat the original fit as a fidelity diagnostic
+
+V0.1's 83.88% was exactly reproducible with raw edge loss. Keep the frozen
+fit and its split for a two-point fidelity check. It cannot adjudicate the
+order of words or whether a cold-start caveat survived. Score editorial
+quality with a distinct model and train on different sources. In particular,
+the [PEAVS study](https://arxiv.org/abs/2404.07336) separates estimated lag
+from how objectionable that lag is to viewers. The
+[SubER experiments](https://aclanthology.org/2022.iwslt-1.1/) find timing and
+segmentation relevant to subtitle judgments. Use an explicit spoken-word
+clock and a sidecar with real timing changes. The
+[MEDit-Bench annotations](https://huggingface.co/datasets/kattyan/MEDit-Bench)
+let us test a different decision, which shots support the intended message.
+The trade-off for this panel is a noncommercial license on the story weights.
+
+## 10. Prefer modest claims to manufactured ground truth
+
+[Timeline-Bench](https://huggingface.co/datasets/tensortest/timelinebench)
+reports professional comparisons but does not distribute the corresponding
+agent renders. The [LH-Bench task](https://huggingface.co/datasets/metaphilabs/remotion-video-preferences)
+does give links. Requests for the candidate videos returned access errors.
+Using winners, agent IDs or after-the-fact rationales as model inputs would
+leak judgments. No training on either benchmark.
+
+The first 5 Hz luma model failed on [Contra Labs' six product
+families](https://huggingface.co/datasets/contralabs/HumanCreativityBenchmark).
+A nine-frame [CLIP](https://huggingface.co/Xenova/clip-vit-base-patch32)
+pilot with prompt alignment and quality probes on those same folds was
+also near chance. Keep the reproducible negative result. Omit the CLIP
+dependency and its 149 MiB of weights. Move to a separate corpus of
+[direct aesthetic votes](https://huggingface.co/datasets/Rapidata/text-to-video-human-preferences-823k)
+and fix the same compact luma feature schema before fitting. Choose the
+seven single-output families with unique preview IDs across prompts to
+bound CPU and network use. Hold out all variants of each prompt together.
+Generated previews can carry style or compression shortcuts. A win on that
+panel cannot demonstrate general video editing skill.
+
+Freeze human-supervised utilities, then train a residual on a separately
+rendered corpus. This makes failure attribution possible. A generated error
+is a weak preference label. Keep those rows out of human agreement and
+calibration. Early single- and double-fault evaluation saturated, so log an
+additional experiment on subtler, unseen fault families. The additional
+experiment reuses the held-out productions and is exploratory. No tuning
+on either stress test. Keep strict delivery gates primary. The twenty-point
+weight and the display anchor are benchmark choices. Blind ballots enable a
+separate fit on complete delivered cuts when human viewers participate.

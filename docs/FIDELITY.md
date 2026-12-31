@@ -1,4 +1,4 @@
-# Reward model card
+# Screen fidelity diagnostic
 
 **Target** — which of two registered screen videos ranks higher in aggregate
 human visual-quality scores? The output is a calibrated ordering probability.
@@ -95,7 +95,7 @@ Compare the candidate to a fixed degraded alternative made by taking every
 second pixel of each expected frame and repeating it twice in both dimensions.
 Multiply the predicted preference for the submission by total matched-frame
 coverage. With fewer than two eligible samples, award zero. This contributes
-up to ten points and must reach 0.5 for resolution.
+up to two points and must reach 0.5 for resolution.
 
 This anchor is synthetic. Its probability is an operational score and has
 **no demonstrated calibration on the 24 finished edits**. Changes in raster,
