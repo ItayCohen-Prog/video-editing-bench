@@ -17,15 +17,21 @@ def samples(path):
     with av.open(str(path)) as container:
         stream = container.streams.video[0]
         stream.thread_count = 1
+        last = None
         for frame in container.decode(stream):
+            last = frame
             if frame.time >= 0.5 + len(frames) * 1.6 - 1 / 60:
                 if frame.format.name != "yuv444p":
                     raise ValueError(f"Unexpected pixel format {path}: {frame.format}")
                 frames.append(luma(frame))
                 if len(frames) == 6:
                     break
-    if len(frames) != 6:
-        raise ValueError(f"Short video {path}")
+        if last is None:
+            raise ValueError(f"Empty video {path}")
+        # Some conference streams terminate before the final sample. Hold the
+        # last available picture instead of dropping hard examples.
+        if len(frames) < 6:
+            frames.extend([luma(last)] * (6 - len(frames)))
     return frames
 
 
