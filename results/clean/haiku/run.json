@@ -1,0 +1,871 @@
+{
+  "cases": [
+    "inference-a",
+    "inference-b",
+    "mesh-a",
+    "mesh-b",
+    "profile-a",
+    "profile-b",
+    "routing-a",
+    "routing-b",
+    "storage-a",
+    "storage-b",
+    "sync-a",
+    "sync-b"
+  ],
+  "editor": "claude/haiku",
+  "environment": {
+    "av": "19.1.0",
+    "bwrap": "bubblewrap 0.13.1",
+    "ffmpeg": "ffmpeg version n9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "machine": "x86_64",
+    "numpy": "2.6.0",
+    "python": "3.12.14"
+  },
+  "evaluator": "a504ebc0e214c72da5e6c7bd0fae906027d88aea2406b592723e82ad57557564",
+  "kit": "d6aff8130ac946034c51f870be80c89edf692b7b5941f71cae247626d674e32d",
+  "limit_seconds": 90,
+  "model": "047f046014c23f1d317578092912e657bbd353d7132098216851e0a19a5116a6",
+  "original_run": "fa9d19539bde6763df822bbac2dbc1610134aea931596a7de06f48a684a0b25a",
+  "source": "38aecd8adc5f5397557a5c2a39876605b665efbd69104631058e2c15a018079a",
+  "suite": "ece8a3d603bd982c5165e5e3959c8cc4a825d17af79be12383d7f8e5bbf8d61e",
+  "trials": {
+    "inference-a": {
+      "artifacts": {
+        "edit.mp4": "deaabd779f9a29be834bf440e290cd500cbd587596a07e3d223e9b5eb4e1ef11",
+        "edit.srt": "8e04857f60e8a8ed6530ef407774bea7dfa951c55ccd4384df19e8332baa6ddd"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9525842985847949,
+        "fidelity": 0.9965885456260363,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "7cb10465958338315090c83b96524834ccc65be05cec2b7d453009e7916a94c8",
+      "exit": 0,
+      "log": "3de12f1d202d7f475ead94e04792959e8f86038bca262689d2ea23538f48cdeb",
+      "resolved": true,
+      "score": 99.045,
+      "seconds": 50.195,
+      "status": "ok",
+      "story": "inference",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 790,
+            "list_usd": 0.0009154,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2603
+          },
+          {
+            "completion_tokens": 2533,
+            "list_usd": 0.0023319,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 5328
+          },
+          {
+            "completion_tokens": 3746,
+            "list_usd": 0.0031038000000000003,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 6155
+          },
+          {
+            "completion_tokens": 2878,
+            "list_usd": 0.0028187999999999998,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 6900
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 9947,
+        "list_usd": 0.0091699,
+        "prompt_tokens": 20986,
+        "served": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verify_seconds": 0.794
+    },
+    "inference-b": {
+      "artifacts": {
+        "edit.mp4": "909dbd03fa27bc4f67abb94c7b6b88f0b3cecb1c426ea57ad0b6050a8e396148",
+        "edit.srt": "0fea24c3e5b906b165208c29e724fdd10945ab72246ede219581e9b0c652e32d"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9525774429710968,
+        "fidelity": 0.9965050865263865,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "3c5cd63dfd0b892a94fbd1651c34ae7e923e21579903613ed1c2b084a91a0cc0",
+      "exit": 0,
+      "log": "2df73a82df77250791b170aa7203380bcbf746191539d9ac47efaeec3cf5f19c",
+      "resolved": true,
+      "score": 99.045,
+      "seconds": 46.768,
+      "status": "ok",
+      "story": "inference",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 918,
+            "list_usd": 0.0009794,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2603
+          },
+          {
+            "completion_tokens": 253,
+            "list_usd": 0.0006953,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2845
+          },
+          {
+            "completion_tokens": 4643,
+            "list_usd": 0.0030683000000000004,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 3735
+          },
+          {
+            "completion_tokens": 1440,
+            "list_usd": 0.0015532000000000002,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 4167
+          },
+          {
+            "completion_tokens": 1786,
+            "list_usd": 0.0018302000000000001,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 4687
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 9040,
+        "list_usd": 0.0081264,
+        "prompt_tokens": 18037,
+        "served": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verify_seconds": 0.712
+    },
+    "mesh-a": {
+      "artifacts": {
+        "edit.mp4": "141de31a46c3ae4002b6b3708cdbeeed7f800b049979532eeaff0b08da9ee1fd",
+        "edit.srt": "78e491b314f91a07eb39c7385f5d546d03a11c2706a40cea0b24b6147850fb30"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9525681651995919,
+        "fidelity": 0.9948620750349659,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "eb3c1d7a7cad632b7d3ae2e46fb0458495803714a79db878955a6156e6a57622",
+      "exit": 0,
+      "log": "ba1c35d7052bc76a179973b116f3e48888b86f4a2b6bb36cf7d063815d3b7615",
+      "resolved": true,
+      "score": 99.041,
+      "seconds": 65.042,
+      "status": "ok",
+      "story": "mesh",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 641,
+            "list_usd": 0.0008443000000000001,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2620
+          },
+          {
+            "completion_tokens": 256,
+            "list_usd": 0.0009036,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 3879
+          },
+          {
+            "completion_tokens": 5714,
+            "list_usd": 0.004384000000000001,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 7636
+          },
+          {
+            "completion_tokens": 3627,
+            "list_usd": 0.0036511,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 9189
+          },
+          {
+            "completion_tokens": 2885,
+            "list_usd": 0.0035277,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 10427
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 13123,
+        "list_usd": 0.0133107,
+        "prompt_tokens": 33751,
+        "served": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verify_seconds": 0.687
+    },
+    "mesh-b": {
+      "artifacts": {
+        "edit.mp4": "417be5c1eefdc3099d02612d479acdda7ffdce7a6630b355c66944ccc15439b6",
+        "edit.srt": "83ce4d496cec93891eb705f097b15bb035f19e861aef620eb3c53cbd9efc88aa"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9525744991010173,
+        "fidelity": 0.9953088105122155,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "606eb664f44284c2cd374e53c8b9e7230d6af378f65f9f407e44be46e469ea0d",
+      "exit": 0,
+      "log": "202a7ed03f009b7a961a82467b553c02eca4238f3e2e87d3a113cc554cc9f18c",
+      "resolved": true,
+      "score": 99.042,
+      "seconds": 35.473,
+      "status": "ok",
+      "story": "mesh",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 144,
+            "list_usd": 0.000596,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2621
+          },
+          {
+            "completion_tokens": 1482,
+            "list_usd": 0.001653,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 4561
+          },
+          {
+            "completion_tokens": 1081,
+            "list_usd": 0.0015531,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 5064
+          },
+          {
+            "completion_tokens": 2466,
+            "list_usd": 0.0024564,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 6118
+          },
+          {
+            "completion_tokens": 960,
+            "list_usd": 0.0018446,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 6824
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 6133,
+        "list_usd": 0.0081031,
+        "prompt_tokens": 25188,
+        "served": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verify_seconds": 0.764
+    },
+    "profile-a": {
+      "artifacts": {
+        "edit.mp4": "8b6fd128f058c618a076afda5069b9aeb45259d1e4cd55396ef8fa1e018b3700",
+        "edit.srt": "717c79ff8369bb25b2410daf917baad15a8c2c9e38cec6080e65e4b6eed22d0f"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9525610971327049,
+        "fidelity": 0.9957951685220667,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "d893cc5f60ff1bf944a31cf22c4a9041dca32fe77834a2aba8cff013956d92fc",
+      "exit": 0,
+      "log": "8d1bbad2ca689359c62a9a4507812babf0aee179a67e380d6199b1d2b36f4002",
+      "resolved": true,
+      "score": 99.043,
+      "seconds": 60.733,
+      "status": "ok",
+      "story": "profile",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 877,
+            "list_usd": 0.0009635000000000001,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2626
+          },
+          {
+            "completion_tokens": 1830,
+            "list_usd": 0.0018862000000000002,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 4857
+          },
+          {
+            "completion_tokens": 4486,
+            "list_usd": 0.0038494000000000002,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 8033
+          },
+          {
+            "completion_tokens": 2286,
+            "list_usd": 0.0028367999999999996,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 8470
+          },
+          {
+            "completion_tokens": 2575,
+            "list_usd": 0.0031691,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 9409
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 12054,
+        "list_usd": 0.012705,
+        "prompt_tokens": 33395,
+        "served": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verify_seconds": 0.76
+    },
+    "profile-b": {
+      "artifacts": {
+        "edit.mp4": "37e3d310fee0c91449ee45c16c360b992764ce33b1cde67041d2c485d170060d",
+        "edit.srt": "a5e99a64ce3500ae0d26813f889a5b45de2180b49ac101d423be0470e3bd0ad9"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9525639790989078,
+        "fidelity": 0.9957996677245499,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "4ab37c60d3eb5a394cc57f24959033c51ff3ec98838ca903dd7abd940380aa65",
+      "exit": 0,
+      "log": "9a3d56507fe83b24351f8d573629c96e66b2cbe76b96d6672cc1e6e1397c4583",
+      "resolved": true,
+      "score": 99.043,
+      "seconds": 37.769,
+      "status": "ok",
+      "story": "profile",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 137,
+            "list_usd": 0.0005937000000000001,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2627
+          },
+          {
+            "completion_tokens": 1398,
+            "list_usd": 0.0016898,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 4955
+          },
+          {
+            "completion_tokens": 3361,
+            "list_usd": 0.0028713,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 5955
+          },
+          {
+            "completion_tokens": 2062,
+            "list_usd": 0.0023522,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 6607
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 6958,
+        "list_usd": 0.007507,
+        "prompt_tokens": 20144,
+        "served": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verify_seconds": 0.966
+    },
+    "routing-a": {
+      "artifacts": {},
+      "components": {
+        "captions": 0.0,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 0.0,
+        "duration": 0.0,
+        "editorial": 0.0,
+        "fidelity": 0.0,
+        "mix": 0.0,
+        "motion": 0.0,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "6ec62219896653131849f93abf4529151e40931807f0ff7a1879df67bd1351b8",
+      "exit": 1,
+      "log": "85554ae3890094e0aa48861173e5b4f403c4c7aad0364bf8d175be5ce084616c",
+      "resolved": false,
+      "score": 0.0,
+      "seconds": 49.915,
+      "status": "exit",
+      "story": "routing",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 872,
+            "list_usd": 0.0009599999999999999,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2621
+          },
+          {
+            "completion_tokens": 253,
+            "list_usd": 0.0007013000000000001,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2875
+          },
+          {
+            "completion_tokens": 3081,
+            "list_usd": 0.0022795,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 3696
+          },
+          {
+            "completion_tokens": 2451,
+            "list_usd": 0.0020587,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 4167
+          },
+          {
+            "completion_tokens": 2822,
+            "list_usd": 0.0023702,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 4797
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 9479,
+        "list_usd": 0.0083697,
+        "prompt_tokens": 18156,
+        "served": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verify_seconds": 0.0
+    },
+    "routing-b": {
+      "artifacts": {
+        "edit.mp4": "f7759a179cc19e336a38d798ba3d15655b2ed53a4c1baf79f732a100e72c7e4b",
+        "edit.srt": "9ec9c47a2c94c023f3c77e0f0388ca0b0333e47ad079e420bb711e399323d7d7"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9524999030517445,
+        "fidelity": 0.9945316749966576,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "280beda085c2a07abffbdc036a56e28c9ca99665d38f09651373d2a097d682cd",
+      "exit": 0,
+      "log": "bd972da8ac52de4a9c4f593b28e010788660f1d0b4fe5fe2494e4b7679b7f1f9",
+      "resolved": true,
+      "score": 99.039,
+      "seconds": 61.042,
+      "status": "ok",
+      "story": "routing",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 187,
+            "list_usd": 0.0006173000000000001,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2620
+          },
+          {
+            "completion_tokens": 1966,
+            "list_usd": 0.0020727999999999996,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 5450
+          },
+          {
+            "completion_tokens": 6493,
+            "list_usd": 0.0045039,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 6288
+          },
+          {
+            "completion_tokens": 3432,
+            "list_usd": 0.0032034000000000003,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 7438
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 12078,
+        "list_usd": 0.0103974,
+        "prompt_tokens": 21796,
+        "served": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verify_seconds": 0.811
+    },
+    "storage-a": {
+      "artifacts": {},
+      "components": {
+        "captions": 0.0,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 0.0,
+        "duration": 0.0,
+        "editorial": 0.0,
+        "fidelity": 0.0,
+        "mix": 0.0,
+        "motion": 0.0,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "6ec62219896653131849f93abf4529151e40931807f0ff7a1879df67bd1351b8",
+      "exit": 1,
+      "log": "1c6c497008b687577e2f5d302bcc9367a1d39f59a1eeca20476c45cec83325a5",
+      "resolved": false,
+      "score": 0.0,
+      "seconds": 47.192,
+      "status": "exit",
+      "story": "storage",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 1087,
+            "list_usd": 0.0010674999999999999,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2621
+          },
+          {
+            "completion_tokens": 235,
+            "list_usd": 0.0006901,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2864
+          },
+          {
+            "completion_tokens": 2050,
+            "list_usd": 0.001755,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 3651
+          },
+          {
+            "completion_tokens": 2520,
+            "list_usd": 0.002124,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 4321
+          },
+          {
+            "completion_tokens": 2567,
+            "list_usd": 0.0022465,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 4816
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 8459,
+        "list_usd": 0.0078831,
+        "prompt_tokens": 18273,
+        "served": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verify_seconds": 0.0
+    },
+    "storage-b": {
+      "artifacts": {
+        "edit.mp4": "d827990f3724e5ae519bb58e02f842bf7ae56be6405995bc7a8693fde11e4b1a",
+        "edit.srt": "615295a79db57908965cba29e0e0f8befbfb5165eb486968dff603dab32b1e02"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.9523992981390922,
+        "fidelity": 0.9963962563117683,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "7676814e95219eadf8a707aa3f226cb1c3c96e19f7b4d26b97cdf38f7dc77e97",
+      "exit": 0,
+      "log": "32ae36c4f92d4e47ecb5ab8feec3d4fb8c1b4f42f2413c24170e4ec59de94bc9",
+      "resolved": true,
+      "score": 99.041,
+      "seconds": 67.386,
+      "status": "ok",
+      "story": "storage",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 92,
+            "list_usd": 0.0005706000000000001,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2624
+          },
+          {
+            "completion_tokens": 803,
+            "list_usd": 0.0010685,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 3336
+          },
+          {
+            "completion_tokens": 6159,
+            "list_usd": 0.0042775,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 5991
+          },
+          {
+            "completion_tokens": 3677,
+            "list_usd": 0.0032837,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 7227
+          },
+          {
+            "completion_tokens": 1879,
+            "list_usd": 0.0025163,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 7885
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 12610,
+        "list_usd": 0.0117166,
+        "prompt_tokens": 27063,
+        "served": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verify_seconds": 0.892
+    },
+    "sync-a": {
+      "artifacts": {
+        "edit.mp4": "3aa757729a22e1cd5c0c6e2141a04b234078ed367a36bceea59d2b4784c0ddae",
+        "edit.srt": "5e93212e875848a42a796640c24623c618726050c37f82540cc8d8c815d862f6"
+      },
+      "components": {
+        "captions": 1.0,
+        "color": 1.0,
+        "coverage": 1.0,
+        "cutaway": 1.0,
+        "cuts": 1.0,
+        "dialogue": 1.0,
+        "duration": 1.0,
+        "editorial": 0.952583226549393,
+        "fidelity": 0.9955327958783452,
+        "mix": 1.0,
+        "motion": 1.0,
+        "sync": 1.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "f4a0d316dc3193e8d5bca2038cd797587ac8e295d2803f4e4442ef23dda6401f",
+      "exit": 0,
+      "log": "5b979962a9af77dedec818801477ee78aaa00d62498e93e855857b6d184874f6",
+      "resolved": true,
+      "score": 99.043,
+      "seconds": 34.329,
+      "status": "ok",
+      "story": "sync",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 166,
+            "list_usd": 0.0006082,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2627
+          },
+          {
+            "completion_tokens": 1473,
+            "list_usd": 0.0016329,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 4483
+          },
+          {
+            "completion_tokens": 1494,
+            "list_usd": 0.0017504,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 5018
+          },
+          {
+            "completion_tokens": 1008,
+            "list_usd": 0.0017458,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 6210
+          },
+          {
+            "completion_tokens": 1526,
+            "list_usd": 0.0021122000000000003,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 6747
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 5667,
+        "list_usd": 0.0078495,
+        "prompt_tokens": 25085,
+        "served": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verify_seconds": 0.701
+    },
+    "sync-b": {
+      "artifacts": {},
+      "components": {
+        "captions": 0.0,
+        "color": 0.0,
+        "coverage": 0.0,
+        "cutaway": 0.0,
+        "cuts": 0.0,
+        "dialogue": 0.0,
+        "duration": 0.0,
+        "editorial": 0.0,
+        "fidelity": 0.0,
+        "mix": 0.0,
+        "motion": 0.0,
+        "sync": 0.0
+      },
+      "cost_usd": 0.0,
+      "evidence": "6ec62219896653131849f93abf4529151e40931807f0ff7a1879df67bd1351b8",
+      "exit": 1,
+      "log": "262b8a3c6d433e2021d4e7070758734c842d485a749fd18bbbef5251333641b2",
+      "resolved": false,
+      "score": 0.0,
+      "seconds": 77.407,
+      "status": "exit",
+      "story": "sync",
+      "usage": {
+        "calls": [
+          {
+            "completion_tokens": 135,
+            "list_usd": 0.0005930999999999999,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 2629
+          },
+          {
+            "completion_tokens": 2072,
+            "list_usd": 0.0019226,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 4434
+          },
+          {
+            "completion_tokens": 3036,
+            "list_usd": 0.0027884,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 6353
+          },
+          {
+            "completion_tokens": 3586,
+            "list_usd": 0.0032694000000000004,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 7383
+          },
+          {
+            "completion_tokens": 6351,
+            "list_usd": 0.0052113,
+            "model": "claude-haiku-5-5",
+            "prompt_tokens": 10180
+          }
+        ],
+        "cli": "2.1.346 (Claude Code)",
+        "complete": true,
+        "completion_tokens": 15180,
+        "list_usd": 0.0137848,
+        "prompt_tokens": 30979,
+        "served": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verify_seconds": 0.0
+    }
+  }
+}

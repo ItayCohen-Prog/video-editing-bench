@@ -1,0 +1,270 @@
+{
+  "audio": {
+    "gap_dbfs": -82.77,
+    "peak": 0.79789,
+    "phrases": [
+      {
+        "aligned": true,
+        "at": 0,
+        "correlation": 0.9998,
+        "dbfs": -21.02,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 20,
+        "correlation": 0.9999,
+        "dbfs": -21.01,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 49,
+        "correlation": 0.9998,
+        "dbfs": -21.01,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 70,
+        "correlation": 0.9999,
+        "dbfs": -21.02,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 87,
+        "correlation": 0.9999,
+        "dbfs": -21.0,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 108,
+        "correlation": 0.9999,
+        "dbfs": -21.01,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 130,
+        "correlation": 0.9998,
+        "dbfs": -21.01,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 157,
+        "correlation": 0.9999,
+        "dbfs": -21.01,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 175,
+        "correlation": 0.9999,
+        "dbfs": -21.02,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      },
+      {
+        "aligned": true,
+        "at": 195,
+        "correlation": 0.9998,
+        "dbfs": -21.02,
+        "found": true,
+        "level": true,
+        "sample_error": 0
+      }
+    ]
+  },
+  "components": {
+    "captions": 1.0,
+    "color": 1.0,
+    "coverage": 1.0,
+    "cutaway": 1.0,
+    "cuts": 1.0,
+    "dialogue": 1.0,
+    "duration": 1.0,
+    "editorial": 0.9525774429710968,
+    "fidelity": 0.9965050865263865,
+    "mix": 1.0,
+    "motion": 1.0,
+    "sync": 1.0
+  },
+  "gates": {
+    "cuts": true,
+    "fidelity": true,
+    "hook": true,
+    "length": true,
+    "picture": true,
+    "speech": true,
+    "subtitles": true
+  },
+  "resolved": true,
+  "reward": {
+    "contributions": {
+      "edit": 0.0,
+      "story": 0.0,
+      "sync": 0.0,
+      "visual": 7.340646372605401e-05
+    },
+    "measurements": {
+      "edit": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "shots": [
+        [
+          "roll-4",
+          8,
+          60
+        ],
+        [
+          "roll-1",
+          9,
+          47
+        ],
+        [
+          "roll-6",
+          5,
+          23
+        ],
+        [
+          "roll-3",
+          4,
+          16
+        ],
+        [
+          "roll-6",
+          35,
+          48
+        ],
+        [
+          "roll-7",
+          8,
+          53
+        ],
+        [
+          "roll-5",
+          4,
+          41
+        ]
+      ],
+      "story": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sync": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visual": [
+        -2.58e-05,
+        -1.82e-05,
+        -3.01e-05,
+        -2.64e-05,
+        -1.87e-05,
+        -4.83e-05,
+        0.0,
+        0.0,
+        -0.0003315,
+        1.24e-05,
+        6.6e-06,
+        -3.67e-05,
+        3.15e-05,
+        -0.0008662,
+        -2.84e-05
+      ]
+    },
+    "score": 0.9525774429710968,
+    "utility": 7.340646372605401e-05
+  },
+  "score": 99.045,
+  "srt": {
+    "count": 10,
+    "matched": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "video": {
+    "bad_frames": [],
+    "cuts": [
+      52,
+      90,
+      108,
+      120,
+      133,
+      178
+    ],
+    "decoded": 215,
+    "exact": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "expected": 215,
+    "features": [
+      0.32796823666539304,
+      0.8677504880483761,
+      0.010486973555981745,
+      0.8133433807727902,
+      0.02667106761662073,
+      0.032606324614133944,
+      0.6056688420994337,
+      0.5300412247347277,
+      0.3596644997596741,
+      1.6053738594055176
+    ],
+    "hook": true
+  }
+}

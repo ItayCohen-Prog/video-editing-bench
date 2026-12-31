@@ -1,7 +1,7 @@
 # Video Editing Bench
 
 [![Verify](https://github.com/ItayCohen-Prog/video-editing-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/ItayCohen-Prog/video-editing-bench/actions/workflows/ci.yml)
-[Results](results/) · [Protocol](docs/PROTOCOL.md) · [Reward model](docs/MODEL.md) · [Design decisions](docs/DECISIONS.md) · [Add a private round](docs/AUTHORING.md)
+[Results](results/) · [Offline explorer](results/index.html) · [Protocol](docs/PROTOCOL.md) · [Reward model](docs/MODEL.md) · [Design decisions](docs/DECISIONS.md) · [Add a private round](docs/AUTHORING.md)
 
 **Can an agent deliver two different cuts from the same footage?** One
 client wants to open with a question about ten missing seconds and show a
@@ -23,8 +23,10 @@ metric gives partial credit and shows where the edit failed.
 
 Use Linux with unprivileged user namespaces, Bubblewrap with
 `--disable-userns`, util-linux, FFmpeg with libx264 and AAC, and uv.
-The checkout includes all editorial footage and model weights. Once the
-Python environment is installed the public benchmark runs offline on CPU.
+The checkout includes the source media and learned weights. The default
+model includes noncommercial research data. Once installed, grading, fitting,
+replaying saved agent work and running scripted editors are offline CPU tasks.
+Running a hosted model requires separate access.
 
 ```sh
 git clone https://github.com/ItayCohen-Prog/video-editing-bench.git
@@ -66,43 +68,103 @@ generated motion cards and synthetic English speech. This release targets
 precise short-form post-production. It does not measure feature-length
 storytelling, natural presenter footage or general creative taste.
 
-## Results
+## Agent results
 
-One attempt per brief with the same FFmpeg kit and a 90-second limit.
-All four editors are deterministic programs. The reference has privileged
-access and is excluded from the ranking. No paid services were used.
+Two Claude Code policies made all editorial and tool decisions through
+the benchmark shell. They had the same optional FFmpeg kit, five replies
+including done, 90 seconds and one attempt per case. A passing export
+requires all delivery gates. A paired win requires both clients to pass.
+These are results for this **specific tool and time budget**. They are
+not a general ranking of the provider's products.
 
-| Editor | Clean pairs | Rescue pairs | Clean quality | Rescue quality | Rescue median |
-|---|---:|---:|---:|---:|---:|
-| Signal recovery | 3/6 | 3/6 | 91.39 | 91.39 | 0.891 s |
-| Global matching | 3/6 | 0/6 | 91.39 | 44.99 | 0.465 s |
-| Greedy matching | 2/6 | 0/6 | 90.75 | 44.99 | 0.465 s |
-| Bin order | 0/6 | 0/6 | 10.67 | 6.82 | 0.441 s |
+| Editor | Clean pairs | Clean passes | Rescue pairs | Rescue passes |
+|---|---:|---:|---:|---:|
+| Claude Haiku 5.5 | 3/6 | 9/12 | 0/6 | 0/12 |
+| Claude Sonnet 5.5 | 2/6 | 8/12 | 1/6 | 5/12 |
+| Signal recovery | 3/6 | 9/12 | 3/6 | 9/12 |
+| Global matching | 3/6 | 9/12 | 0/6 | 0/12 |
+| Greedy matching | 2/6 | 8/12 | 0/6 | 0/12 |
+| Bin order | 0/6 | 0/12 | 0/6 | 0/12 |
 
-The global policy maximizes token overlap across a one-to-one assignment.
-Greedy matching takes the best remaining item at each step. Signal recovery
-adds a tone detector and a luma probe to the global policy. It passed
-9 of 12 rescue cuts, yet only half of the paired commissions. The reference
-passed all 24. See [120 trial records](results/) for cost, timings, hashes
-and component evidence. These results establish baseline behavior on six
-related pairs per track. They do not estimate frontier model performance.
+The privileged reference passed 24/24. In rescue, the global matcher loses
+all nine clean passes. Adding signal measurement restores them. A second
+failure mode appears with the language agents. Haiku exceeded the 90-second
+limit on all twelve rescue briefs. This result measures timely delivery.
+It cannot distinguish a near-complete edit from a stalled session. All exits and timeouts
+count as zero. The [full board](results/README.md) includes quality, wall
+time, list-price equivalents and incomplete usage. Subscription-backed
+requests used no API key. No cloud GPU was used.
 
-## How the reward works
+Open [results/index.html](results/index.html) in a local checkout for the
+interactive case matrix, video players, captions and transcripts. Compare
+[Sonnet's rescue plan and observations](results/rescue/sonnet/profile-a/agent.log)
+with the [corresponding export](results/rescue/sonnet/profile-a/edit.mp4).
+All 48 agent attempts are retained.
 
-The verifier reconstructs the target timeline independently of the editor.
-It measures decoded picture regions on every frame, searches the audio for
-each source phrase by normalized cross-correlation, and checks the captions
-against both the text and clock. These checks supply 90 points. A locally
-trained Bradley–Terry model supplies up to 10 for visual fidelity. Specific
-failures still block resolution regardless of total points.
+**One real failure** occurs on the last beat of `storage-b`. Both agents
+selected the right sentence and delivered the correct captions. The client
+wanted to check free space after cleanup. [Sonnet](results/clean/sonnet/storage-b/edit.mp4)
+ended on “Missing space”. [Haiku](results/clean/haiku/storage-b/edit.mp4)
+ended on “Free again”. The story contribution accounts for 1.49 of the
+1.92 utility difference. The motion model slightly favored the wrong cut.
 
-The model recovered **83.88%** of 1,638 held-out orderings derived from
-aggregate human screen-quality comparisons (95% source bootstrap interval
-79.79–87.79%). Its only active feature was edge loss. That feature alone
-matches its ranking accuracy. Calibration reduced Brier score from 0.1248
-to 0.1209. This evidence concerns screen fidelity. No human preference
-accuracy on the complete edits is claimed. See the [model card](docs/MODEL.md)
-for the split, ablations, reliability bins, limitations and offline refit.
+Reproduce grades without a paid call.
+
+```sh
+uv run --frozen veb build runs/round
+uv run --frozen veb rescue runs/round runs/damaged
+uv run --frozen veb replay runs/round results/clean/haiku
+uv run --frozen veb replay runs/damaged results/rescue/sonnet
+uv run --frozen veb board results/clean/{haiku,sonnet}/run.json results/clean/signal.json
+```
+
+Exact replay requires identical source and decoder fingerprints. Use the
+recorded environment in each run for replication. To exercise a **live**
+policy on the demo pair, install Claude Code, sign in to a subscription and
+review the [data and usage boundary](docs/PROTOCOL.md#subscription-policies).
+This command sends public task data and tool observations to the provider.
+
+```sh
+uv run --frozen veb run runs/demo runs/live --driver examples/sonnet.json
+uv run --frozen veb replay runs/demo runs/live
+uv run --frozen veb board runs/live/run.json runs/match/run.json
+```
+
+After the offline sweep, run all 48 hosted attempts with
+`uv run --frozen sh scripts/tournament.sh runs/experiment`. Allow for CLI startup time and
+provider rate limits. Model aliases change, so archive the served IDs.
+
+## What the judge learned
+
+The grader reconstructs the shot order and audio clock from the MP4, checks
+the actual subtitle track against detected speech, and estimates the cost of
+missed cues, jumps, pauses and changed openings. The [model](docs/MODEL.md)
+has three human-supervised components and a 12-feature residual learned on
+separate rendered edits. It contributes 20 points. Strict checks supply 78
+and a legacy screen-fidelity diagnostic supplies 2. A high score cannot
+override a failed gate.
+
+| Held-out target | Model | Comparator |
+|---|---:|---:|
+| 27,082 human aesthetic votes | 55.17% | Sharpness 55.34% |
+| 3,709 orderings from human sync ratings | 87.54% | Absolute delay 86.67% |
+| 2,160 implicit message-support comparisons | 85.74% | Duration 55.09%, overlap 85.72% |
+| 432 controlled defect comparisons | 100% | Edge loss 73.38%, equal sum 98.50% |
+| 192 unseen fault comparisons | 94.01% | Edge loss 69.53%, equal sum 94.01% |
+
+The visual head improves Brier score on human votes from .2471 to .2465
+relative to sharpness. Spatial-only features did better still. No human
+rating of complete agent submissions is claimed. Synthetic interventions
+test whether a defect changes the reward. They cannot establish viewer
+preference. [Confidence intervals, calibration, failure cases and refits](docs/MODEL.md)
+are available for scrutiny. Blind review and cross-fitted recalibration on
+new edit ballots are built in.
+
+```sh
+uv run --frozen python -m training.panels
+uv run --frozen python -m training.joint
+uv run --frozen veb compare results/clean/haiku results/clean/sonnet storage-b
+```
 
 ## Bring an editor
 
@@ -122,7 +184,9 @@ The sandbox is for local research. Put hostile submissions in a separate VM.
 
 ## License
 
-[MIT](LICENSE) for code. The screen recordings and preference data adapt
+[MIT](LICENSE) for code. The default learned bundle includes derivatives
+of MEDit-Bench under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Use it for noncommercial research. The screen recordings and preference data adapt
 the [Screen Content Video Dataset](https://huggingface.co/datasets/nickossaf/Screen-Content-Video)
 by Nikolai Safonov, Mikhail Rakhmanov and Dmitriy Vatolin, CC BY 2.0.
 See the [asset register](docs/SOURCES.md) for attribution and transformations.
