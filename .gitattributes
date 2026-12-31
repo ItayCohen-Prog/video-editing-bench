@@ -1,0 +1,7 @@
+# Keep evaluator hashes and speech cue boundaries portable across checkouts.
+* text=auto eol=lf
+*.mp4 binary
+*.jpg binary
+*.npz binary
+# The blank line after the final SRT cue belongs to the exported artifact.
+*.srt text eol=lf whitespace=-blank-at-eof
