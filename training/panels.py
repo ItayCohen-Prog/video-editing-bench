@@ -2,11 +2,13 @@
 
 from itertools import combinations
 from pathlib import Path
-from veb.sequence import FIELDS, SYNC, delay
+
 import numpy as np
+
 from training.ranking import assess, inter_rater
-from veb.common import read, write, BASE
+from veb.common import BASE, read, write
 from veb.rhythm import NAMES
+from veb.sequence import FIELDS, SYNC, delay
 
 ROOT = Path(__file__).parent
 
