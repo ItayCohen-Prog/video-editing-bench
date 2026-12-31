@@ -195,3 +195,10 @@ Treat suite definitions, editor packages and driver configuration as trusted
 operator inputs. The host decodes the submission with PyAV. For hostile
 media or arbitrary third parties use a disposable VM with resource quotas
 and no host secrets. Never publish private run directories by default.
+
+On Ubuntu 24.04, a failure setting up loopback (`RTM_NEWADDR`) can indicate
+AppArmor's user-namespace restrictions. The [CI workflow](../.github/workflows/ci.yml)
+loads a per-executable profile for the packaged Bubblewrap binary on its
+disposable runner and smoke-tests the namespace. It leaves the machine-wide
+setting intact. See the [Ubuntu release notes](https://documentation.ubuntu.com/release-notes/24.04/)
+for the distribution policy. The benchmark never changes host policy itself.
