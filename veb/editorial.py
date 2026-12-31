@@ -121,8 +121,8 @@ def measure(reference, frames, timeline, audio, path):
     values = [
         np.mean(
             [
-                0 if v is None else np.exp(-abs(v - c.start) / 5)
-                for c, v in zip(cues[:2], obs[:2], strict=True)
+                0 if v is None else np.exp(-abs(v - c.start) / 5) * min(1.0, h["correlation"] ** 2)
+                for c, v, h in zip(cues[:2], obs[:2], audio["phrases"][:2], strict=True)
             ]
         ),
         sum(r == ticks[0][0] for r, _ in placed[:15]) / 15,

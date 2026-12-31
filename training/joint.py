@@ -48,6 +48,8 @@ def evaluate(test, model, challenge=False):
     rows = defaultdict(list)
     interventions = defaultdict(list)
     casewise = defaultdict(list)
+    distinct = defaultdict(list)
+    conflicting = duplicates = 0
     for name, fault, left, right in pairs(test):
         if challenge and fault == "hold":
             continue
@@ -55,19 +57,34 @@ def evaluate(test, model, challenge=False):
         diffs = {k: a[k] - b[k] for k in a}
         d = sum(diffs.values())
         signal = np.subtract(left["edit"], right["edit"])
+        repeated = (
+            challenge and left.get("hashes") is not None and left["hashes"] == right["hashes"]
+        )
+        duplicates += int(repeated)
+        conflicting += int(signal.min() < 0 < signal.max())
         margins = {
             "full": d,
             "edge_only": right["edge"] - left["edge"],
             "coverage": signal[EDIT.index("coverage")],
             "equal_features": float(signal.sum()),
+            "equal_residual_with_heads": float(
+                signal.sum() + sum(v for k, v in diffs.items() if k != "edit")
+            ),
             **{f"without_{k}": d - v for k, v in diffs.items()},
         }
         for k, v in margins.items():
             rows[k].append(0.5 if abs(v) < 1e-8 else float(v > 0))
+            if not repeated:
+                distinct[k].append(rows[k][-1])
         interventions[fault].append(rows["full"][-1])
         casewise[name].append(rows["full"][-1])
     return {
         "pairs": len(rows["full"]),
+        "conflicting_edit_features": conflicting,
+        "byte_identical": duplicates if challenge else None,
+        "distinct_agreement": {k: float(np.mean(v)) for k, v in distinct.items()}
+        if challenge
+        else None,
         "renders": sum(map(len, test.values())),
         "agreement": {k: float(np.mean(v)) for k, v in rows.items()},
         "per_intervention": {k: float(np.mean(v)) for k, v in interventions.items()},

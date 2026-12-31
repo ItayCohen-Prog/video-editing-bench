@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from veb.common import SPF, read, write
+from veb.common import SPF, digest, read, write
 from veb.editorial import measure
 from veb.fidelity import features
 from veb.picture import decode, reference
@@ -272,6 +272,8 @@ def experiment(args):
         v["edge"] = float(
             features([refs[i][:640] for i in samples], [frames[i][:640] for i in samples])[4]
         )
+        if challenge:
+            v["hashes"] = [digest(folder / k) for k in ("edit.mp4", "edit.srt")]
         del v["shots"]
         rows[tag] = v
     write(dest / "vectors.json", rows)
